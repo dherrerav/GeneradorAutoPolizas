@@ -46,7 +46,7 @@ public class SDK_Cuenta
 
             try
             {
-                string archivo = BuscarArchivoCuentas();
+                string? archivo = BuscarArchivoCuentas();
                 if (archivo == null)
                 {
                     Console.Error.WriteLine("[SDK_Cuenta] No se encontró cuentas.txt en C:\\Compac\\Empresas");

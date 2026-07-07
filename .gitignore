@@ -1,0 +1,36 @@
+# .NET
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+*.cache
+*.log
+
+# Proyecto web
+wwwroot/uploads/
+wwwroot/lib/
+
+# Configuración local
+appsettings.Development.json
+*.local.json
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Compilación
+[Tt]emp/
+[Ll]og/
+[Ll]ocal/
+
+# SDK CONTPAQi (no subir ejecutables del SDK)
+*.msi
+*.cab
+
+# Logs
+log_*.txt
+*.log

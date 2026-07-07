@@ -6,64 +6,92 @@
   <title>Importar TXT - GeneradorAutoPolizas</title>
   <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e3a8a","900":"#1e3a8a","950":"#172554"}
+          }
+        },
+        fontFamily: {
+          'body': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'],
+          'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji']
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
-    <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
-      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-      </svg>
-      <span class="text-xl font-semibold text-gray-900">Importar desde TXT</span>
-    </div>
-  </nav>
+<body class="bg-gray-50 dark:bg-gray-900">
+  <header>
+    <nav class="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
+      <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+        <a href="/" class="flex items-center">
+          <svg class="mr-2 w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Importar desde TXT</span>
+        </a>
+        <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+          <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+            <li><a href="/" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Inicio</a></li>
+            <li><a href="/pages/sesion.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Conexión</a></li>
+            <li><a href="/pages/seleccion-xml.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">CFDI</a></li>
+            <li><a href="/pages/importacion.html" class="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">TXT</a></li>
+            <li><a href="/pages/cuentas.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Cuentas</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <main class="max-w-3xl mx-auto mt-8 px-4">
-    <div class="bg-white rounded-xl border border-gray-200 p-8">
+    <div class="bg-white rounded-xl border border-gray-200 p-8 dark:bg-gray-800 dark:border-gray-700">
       <!-- Stepper -->
-      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500">
+      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500 dark:text-gray-400">
         <li class="flex-1">
-          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-blue-600 text-white text-xs font-bold">1</span>
-          <span class="text-blue-600 font-medium">Archivo</span>
+          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-primary-600 text-white text-xs font-bold dark:bg-primary-500">1</span>
+          <span class="text-primary-600 font-medium dark:text-primary-400">Archivo</span>
         </li>
         <li class="flex-1">
-          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold">2</span>
-          <span class="text-gray-500">Vista previa</span>
+          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold dark:bg-gray-700 dark:text-gray-400">2</span>
+          <span class="text-gray-500 dark:text-gray-400">Vista previa</span>
         </li>
         <li class="flex-1">
-          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold">3</span>
-          <span class="text-gray-500">Resultados</span>
+          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold dark:bg-gray-700 dark:text-gray-400">3</span>
+          <span class="text-gray-500 dark:text-gray-400">Resultados</span>
         </li>
       </ol>
 
       <!-- Step 1: Select file -->
       <div id="step1">
-        <h3 class="font-semibold text-gray-900 mb-4">Seleccionar archivo de pólizas</h3>
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Seleccionar archivo de pólizas</h3>
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">Empresa origen</label>
-          <select id="cmbEmpresaOrigen" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500"></select>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Empresa origen</label>
+          <select id="cmbEmpresaOrigen" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"></select>
         </div>
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">Archivo de pólizas</label>
-          <select id="cmbArchivo" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500" disabled>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Archivo de pólizas</label>
+          <select id="cmbArchivo" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-primary-500 focus:border-primary-500 disabled:opacity-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" disabled>
             <option value="">Seleccione una empresa primero</option>
           </select>
         </div>
-        <button id="btnSiguiente1" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+        <button id="btnSiguiente1" class="w-full text-white bg-primary-700 hover:bg-primary-800 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-primary-300 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" disabled>
           Siguiente
         </button>
       </div>
 
       <!-- Step 2: Preview -->
       <div id="step2" class="hidden">
-        <h3 class="font-semibold text-gray-900 mb-1">Vista previa</h3>
-        <p id="lblSeleccion" class="text-sm text-gray-500 mb-4"></p>
-        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg">
-          <table class="w-full text-sm text-left text-gray-500">
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Vista previa</h3>
+        <p id="lblSeleccion" class="text-sm text-gray-500 dark:text-gray-400 mb-4"></p>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg dark:border-gray-700">
+          <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0 dark:bg-gray-700 dark:text-gray-300">
               <tr>
                 <th scope="col" class="px-4 py-3 w-10">
-                  <input type="checkbox" id="checkAll" class="w-4 h-4 text-blue-600 rounded">
+                  <input type="checkbox" id="checkAll" class="w-4 h-4 text-primary-600 rounded dark:text-primary-400">
                 </th>
                 <th scope="col" class="px-4 py-3">#</th>
                 <th scope="col" class="px-4 py-3">Fecha</th>
@@ -77,8 +105,8 @@
           </table>
         </div>
         <div class="flex gap-3 mt-4">
-          <button id="btnAtras2" class="flex-1 text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200">Atrás</button>
-          <button id="btnImportar" class="flex-1 text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          <button id="btnAtras2" class="flex-1 text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200 dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-600">Atrás</button>
+          <button id="btnImportar" class="flex-1 text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-green-700 dark:hover:bg-green-600" disabled>
             Importar seleccionadas
           </button>
         </div>
@@ -86,19 +114,19 @@
 
       <!-- Step 3: Results -->
       <div id="step3" class="hidden">
-        <h3 class="font-semibold text-gray-900 mb-4">Resultados de importación</h3>
-        <div class="mb-4 bg-gray-50 rounded-lg p-4">
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Resultados de importación</h3>
+        <div class="mb-4 bg-gray-50 rounded-lg p-4 dark:bg-gray-700">
           <div class="flex justify-between items-center mb-2">
-            <span class="text-sm font-medium text-gray-700">Progreso</span>
-            <span id="progressText" class="text-sm text-gray-500">0 / 0</span>
+            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Progreso</span>
+            <span id="progressText" class="text-sm text-gray-500 dark:text-gray-400">0 / 0</span>
           </div>
-          <div class="w-full bg-gray-200 rounded-full h-2.5">
+          <div class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-600">
             <div id="progressBar" class="bg-green-500 h-2.5 rounded-full transition-all duration-300" style="width:0%"></div>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg">
-          <table class="w-full text-sm text-left text-gray-500">
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg dark:border-gray-700">
+          <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0 dark:bg-gray-700 dark:text-gray-300">
               <tr>
                 <th scope="col" class="px-4 py-3">#</th>
                 <th scope="col" class="px-4 py-3">Folio</th>
@@ -110,7 +138,7 @@
             <tbody id="resultsBody"></tbody>
           </table>
         </div>
-        <button id="btnFinalizar" class="mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300">
+        <button id="btnFinalizar" class="mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
           Volver al inicio
         </button>
       </div>

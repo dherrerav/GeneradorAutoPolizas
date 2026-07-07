@@ -6,70 +6,101 @@
   <title>Conectar - GeneradorAutoPolizas</title>
   <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e3a8a","900":"#1e3a8a","950":"#172554"}
+          }
+        },
+        fontFamily: {
+          'body': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'],
+          'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji']
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
-    <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
-      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-      </svg>
-      <span class="text-xl font-semibold text-gray-900">Conexión SDK Contpaqi</span>
-    </div>
-  </nav>
+<body class="bg-gray-50 dark:bg-gray-900">
+  <header>
+    <nav class="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
+      <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+        <a href="/" class="flex items-center">
+          <svg class="mr-2 w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Conexión SDK Contpaqi</span>
+        </a>
+        <div class="flex items-center lg:order-2">
+          <span id="statusBadge" class="hidden text-sm font-medium px-3 py-1 rounded-full mr-2"></span>
+        </div>
+        <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+          <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+            <li><a href="/" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Inicio</a></li>
+            <li><a href="/pages/sesion.html" class="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">Conexión</a></li>
+            <li><a href="/pages/seleccion-xml.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">CFDI</a></li>
+            <li><a href="/pages/importacion.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">TXT</a></li>
+            <li><a href="/pages/cuentas.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Cuentas</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <main class="max-w-xl mx-auto mt-8 px-4">
-    <div class="bg-white rounded-xl border border-gray-200 p-8">
+    <div class="bg-white rounded-xl border border-gray-200 p-8 dark:bg-gray-800 dark:border-gray-700">
       <!-- Stepper -->
-      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500">
+      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500 dark:text-gray-400">
         <li class="flex-1">
-          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">1</span>
-          <span id="step1Label" class="text-gray-500">Conectar SDK</span>
+          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">1</span>
+          <span id="step1Label" class="text-gray-500 dark:text-gray-400">Conectar SDK</span>
         </li>
         <li class="flex-1">
-          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">2</span>
-          <span id="step2Label" class="text-gray-500">Firmar</span>
+          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">2</span>
+          <span id="step2Label" class="text-gray-500 dark:text-gray-400">Firmar</span>
         </li>
         <li class="flex-1">
-          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">3</span>
-          <span id="step3Label" class="text-gray-500">Empresa</span>
+          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">3</span>
+          <span id="step3Label" class="text-gray-500 dark:text-gray-400">Empresa</span>
         </li>
       </ol>
 
       <!-- Step 1 -->
       <div class="space-y-6">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">1. Iniciar conexión SDK</h3>
-          <p class="text-sm text-gray-500 mb-3">Establece la conexión con el servicio de Contpaqi Contabilidad</p>
-          <button id="btnConectar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300">
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">1. Iniciar conexión SDK</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Establece la conexión con el servicio de Contpaqi Contabilidad</p>
+          <button id="btnConectar" class="w-full text-white bg-primary-700 hover:bg-primary-800 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
             Iniciar Conexión SDK
           </button>
         </div>
 
-        <hr class="border-gray-200">
+        <hr class="border-gray-200 dark:border-gray-700">
 
         <!-- Step 2 -->
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">2. Firmar usuario Contpaqi</h3>
-          <p class="text-sm text-gray-500 mb-3">Aparecerá un diálogo de inicio de sesión en el servidor Windows</p>
-          <button id="btnFirmar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">2. Firmar usuario Contpaqi</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Aparecerá un diálogo de inicio de sesión en el servidor Windows</p>
+          <button id="btnFirmar" class="w-full text-white bg-primary-700 hover:bg-primary-800 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-primary-300 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" disabled>
             Iniciar Sesión Contpaqi
           </button>
-          <button id="btnVerificarFirma" class="hidden mt-2 w-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200">
+          <button id="btnVerificarFirma" class="hidden mt-2 w-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200 dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
             Verificar Estado de Sesión
           </button>
         </div>
 
-        <hr class="border-gray-200">
+        <hr class="border-gray-200 dark:border-gray-700">
 
         <!-- Step 3 -->
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">3. Seleccionar empresa</h3>
-          <p class="text-sm text-gray-500 mb-3">Elige la empresa contable con la que trabajarás</p>
-          <select id="cmbEmpresas" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50" disabled>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">3. Seleccionar empresa</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Elige la empresa contable con la que trabajarás</p>
+          <select id="cmbEmpresas" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-primary-500 focus:border-primary-500 disabled:opacity-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" disabled>
             <option value="">Cargando empresas...</option>
           </select>
-          <button id="btnAbrir" class="mt-2 w-full text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          <button id="btnAbrir" class="mt-2 w-full text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-green-700 dark:hover:bg-green-600" disabled>
             Abrir Empresa
           </button>
         </div>
@@ -79,7 +110,7 @@
       <div id="resultBox" class="hidden mt-6 p-4 rounded-lg border text-sm"></div>
 
       <!-- Continue -->
-      <button id="btnContinuar" class="hidden mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300">
+      <button id="btnContinuar" class="hidden mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
         Continuar al Menú Principal
       </button>
     </div>

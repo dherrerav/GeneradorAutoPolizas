@@ -6,45 +6,75 @@
   <title>Seleccionar XML - GeneradorAutoPolizas</title>
   <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e3a8a","900":"#1e3a8a","950":"#172554"}
+          }
+        },
+        fontFamily: {
+          'body': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'],
+          'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji']
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
-    <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
-      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-      </svg>
-      <span class="text-xl font-semibold text-gray-900">Seleccionar CFDI</span>
-      <span id="batchBadge" class="hidden ml-auto text-sm font-medium px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Batch</span>
-    </div>
-  </nav>
+<body class="bg-gray-50 dark:bg-gray-900">
+  <header>
+    <nav class="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
+      <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+        <a href="/" class="flex items-center">
+          <svg class="mr-2 w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Seleccionar CFDI</span>
+        </a>
+        <div class="flex items-center lg:order-2">
+          <span id="batchBadge" class="hidden text-sm font-medium px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">Batch</span>
+        </div>
+        <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+          <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+            <li><a href="/" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Inicio</a></li>
+            <li><a href="/pages/sesion.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Conexión</a></li>
+            <li><a href="/pages/seleccion-xml.html" class="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">CFDI</a></li>
+            <li><a href="/pages/importacion.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">TXT</a></li>
+            <li><a href="/pages/cuentas.html" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Cuentas</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <main class="max-w-2xl mx-auto mt-8 px-4">
     <input type="hidden" id="batchMode" value="">
 
-    <div class="bg-white rounded-xl border border-gray-200 p-8">
+    <div class="bg-white rounded-xl border border-gray-200 p-8 dark:bg-gray-800 dark:border-gray-700">
       <!-- Drop Zone -->
-      <div id="dropZone" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-blue-400 cursor-pointer transition-colors bg-gray-50 hover:bg-blue-50">
-        <svg class="w-12 h-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div id="dropZone" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-primary-400 cursor-pointer transition-colors bg-gray-50 hover:bg-primary-50 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-primary-500 dark:hover:bg-gray-600">
+        <svg class="w-12 h-12 text-gray-400 mb-4 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
         </svg>
-        <p class="text-lg font-medium text-gray-700">Arrastra y suelta archivos XML aquí</p>
-        <p class="text-sm text-gray-500 mt-1 mb-4">o haz clic para seleccionar</p>
+        <p class="text-lg font-medium text-gray-700 dark:text-gray-200">Arrastra y suelta archivos XML aquí</p>
+        <p class="text-sm text-gray-500 mt-1 mb-4 dark:text-gray-400">o haz clic para seleccionar</p>
         <input type="file" id="fileInput" accept=".xml" class="hidden" multiple>
-        <button id="btnSeleccionar" class="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300">
+        <button id="btnSeleccionar" class="text-white bg-primary-700 hover:bg-primary-800 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
           Seleccionar archivos
         </button>
       </div>
 
       <!-- Selected Files -->
-      <div id="filesList" class="hidden mt-6 divide-y divide-gray-100 border border-gray-200 rounded-lg"></div>
+      <div id="filesList" class="hidden mt-6 divide-y divide-gray-100 border border-gray-200 rounded-lg dark:divide-gray-700 dark:border-gray-700"></div>
 
       <!-- Alert -->
-      <div id="errorBox" class="hidden mt-4 p-4 rounded-lg border text-sm bg-red-50 text-red-700 border-red-200"></div>
+      <div id="errorBox" class="hidden mt-4 p-4 rounded-lg border text-sm bg-red-50 text-red-700 border-red-200 dark:bg-red-900 dark:text-red-300 dark:border-red-800"></div>
 
       <!-- Continue -->
       <div id="continueArea" class="hidden mt-6 text-center">
-        <button id="btnContinuar" class="text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-6 py-3 focus:ring-4 focus:ring-gray-300">
+        <button id="btnContinuar" class="text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-6 py-3 focus:ring-4 focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
           Continuar
         </button>
       </div>

@@ -22,14 +22,13 @@ Accesible desde cualquier navegador en la red local.
 
 ## ⚠️ Ubicación del Proyecto
 
-El proyecto existe en DOS ubicaciones que deben mantenerse sincronizadas:
+**Proyecto 100% Windows Native** — No requiere ni debe usarse con WSL.
 
 | Ubicación | Ruta |
 |-----------|------|
-| **Windows** (donde corre la app) | `C:\Users\David Herrera\proyectos\contabilidad\` |
-| **WSL/Linux** (desarrollo) | `/home/david_herrera/proyectos/contabilidad/` |
+| **Windows** (única) | `C:\Users\David Herrera\proyectos\contabilidad\` |
 
-Siempre editar los archivos vía `/mnt/c/Users/David Herrera/proyectos/contabilidad/` desde WSL para mantener consistencia.
+> El SDK COM de Contpaqi y SQL Server Express solo funcionan en Windows. Todo el desarrollo y ejecución se realiza directamente en la máquina Windows.
 
 ## Reglas del Loop Engineering
 
