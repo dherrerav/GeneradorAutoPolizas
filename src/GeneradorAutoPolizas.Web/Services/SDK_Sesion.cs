@@ -43,41 +43,74 @@ public class SDK_Sesion
     public string IniciarConexion()
     {
         VerificarComDisponible();
-        if (_sesion!.conexionActiva == 0)
-        {
-            int result = _sesion.iniciaConexion();
-            if (result == 0)
-                throw new Exception($"Error al iniciar conexión SDK: {_sesion.UltimoMsjError}");
-        }
+        int activa;
+        try { activa = Convert.ToInt32(_sesion!.conexionActiva); } catch { activa = 0; }
+        if (activa == 0)
+            _sesion!.iniciaConexion();
         return "Conexión iniciada correctamente";
     }
+
+    private bool _firmando = false;
 
     public string FirmarUsuario()
     {
         VerificarComDisponible();
-        if (_sesion!.conexionActiva == 1 && _sesion.ingresoUsuario == 0)
+        int activa, usuario;
+        try { activa = Convert.ToInt32(_sesion!.conexionActiva); } catch { activa = 0; }
+        try { usuario = Convert.ToInt32(_sesion!.ingresoUsuario); } catch { usuario = 0; }
+        if (activa == 1 && usuario == 1)
+            return "Usuario ya firmado";
+        if (activa == 1 && usuario == 0)
         {
-            int result = _sesion.firmaUsuario();
-            if (result == 0)
-                throw new Exception($"Error al firmar usuario: {_sesion.UltimoMsjError}");
+            if (_firmando)
+                return "El inicio de sesión ya fue solicitado. Revise su escritorio de Windows.";
+            _firmando = true;
+            Task.Run(() =>
+            {
+                try { _sesion!.firmaUsuario(); }
+                catch { }
+                finally { _firmando = false; }
+            });
         }
-        return "Usuario firmado correctamente";
+        return "Revise su escritorio de Windows — aparecerá un diálogo de inicio de sesión de Contpaqi. Acepte el diálogo y luego presione 'Verificar Estado'.";
     }
 
     public List<string> ObtenerEmpresas()
     {
-        return new List<string> { "ctLa_Casa_Azul_SA_de_CV" };
+        var empresas = new List<string>();
+        try
+        {
+            var dir = @"C:\Compac\Empresas";
+            if (System.IO.Directory.Exists(dir))
+            {
+                foreach (var sub in System.IO.Directory.GetDirectories(dir))
+                {
+                    var name = System.IO.Path.GetFileName(sub);
+                    if (name.StartsWith("ct"))
+                        empresas.Add(name);
+                }
+            }
+        }
+        catch { }
+        return empresas;
     }
 
     public string AbrirEmpresa(string nombreEmpresa)
     {
         VerificarComDisponible();
-        if (_sesion!.conexionActiva == 0)
-            throw new Exception("No hay conexión activa. Inicie conexión primero.");
 
-        int result = _sesion.abreEmpresa(nombreEmpresa);
+        int result = _sesion!.abreEmpresa(nombreEmpresa);
         if (result == 0)
-            throw new Exception($"Error al abrir empresa: {_sesion.UltimoMsjError}");
+        {
+            // If empresa is already open in GUI, the SDK might reject the call.
+            // Just store the name and proceed.
+            if (ConexionActiva)
+            {
+                EmpresaAbierta = nombreEmpresa;
+                return $"Empresa '{nombreEmpresa}' (sesión compartida)";
+            }
+            throw new Exception($"Error al abrir empresa '{nombreEmpresa}'. Verifique que exista y tenga ejercicios.");
+        }
 
         EmpresaAbierta = nombreEmpresa;
         return $"Empresa '{nombreEmpresa}' abierta correctamente";

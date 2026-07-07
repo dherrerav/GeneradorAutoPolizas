@@ -8,39 +8,46 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
     <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
-      <span class="text-2xl">📄</span>
+      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
+      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
       <span class="text-xl font-semibold text-gray-900">Seleccionar CFDI</span>
+      <span id="batchBadge" class="hidden ml-auto text-sm font-medium px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Batch</span>
     </div>
   </nav>
 
-  <main class="max-w-2xl mx-auto mt-10 px-4">
+  <main class="max-w-2xl mx-auto mt-8 px-4">
     <input type="hidden" id="batchMode" value="">
 
-    <!-- Drop Zone -->
-    <div id="dropZone" class="border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-blue-400 cursor-pointer transition-colors bg-white">
-      <div class="text-5xl mb-4">📂</div>
-      <p class="text-lg font-medium text-gray-700">Arrastra y suelta archivos XML aquí</p>
-      <p class="text-sm text-gray-500 mt-1">o haz clic para seleccionar</p>
-      <input type="file" id="fileInput" accept=".xml" class="hidden" multiple>
-      <button id="btnSeleccionar" class="mt-4 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
-        Seleccionar archivos
-      </button>
-    </div>
+    <div class="bg-white rounded-xl border border-gray-200 p-8">
+      <!-- Drop Zone -->
+      <div id="dropZone" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-blue-400 cursor-pointer transition-colors bg-gray-50 hover:bg-blue-50">
+        <svg class="w-12 h-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+        <p class="text-lg font-medium text-gray-700">Arrastra y suelta archivos XML aquí</p>
+        <p class="text-sm text-gray-500 mt-1 mb-4">o haz clic para seleccionar</p>
+        <input type="file" id="fileInput" accept=".xml" class="hidden" multiple>
+        <button id="btnSeleccionar" class="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300">
+          Seleccionar archivos
+        </button>
+      </div>
 
-    <!-- Selected Files List -->
-    <div id="filesList" class="hidden mt-6 bg-white rounded-xl border border-gray-200 divide-y divide-gray-100"></div>
+      <!-- Selected Files -->
+      <div id="filesList" class="hidden mt-6 divide-y divide-gray-100 border border-gray-200 rounded-lg"></div>
 
-    <!-- Error -->
-    <div id="errorBox" class="hidden mt-4 p-4 rounded-lg bg-red-50 text-red-700 border border-red-200 text-sm"></div>
+      <!-- Alert -->
+      <div id="errorBox" class="hidden mt-4 p-4 rounded-lg border text-sm bg-red-50 text-red-700 border-red-200"></div>
 
-    <!-- Continue -->
-    <div class="hidden mt-6 text-center" id="continueArea">
-      <button id="btnContinuar" class="text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-6 py-3">
-        Continuar &raquo;
-      </button>
+      <!-- Continue -->
+      <div id="continueArea" class="hidden mt-6 text-center">
+        <button id="btnContinuar" class="text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-6 py-3 focus:ring-4 focus:ring-gray-300">
+          Continuar
+        </button>
+      </div>
     </div>
   </main>
 

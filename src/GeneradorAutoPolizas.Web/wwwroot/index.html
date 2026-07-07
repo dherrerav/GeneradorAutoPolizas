@@ -8,74 +8,102 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <div id="app">
-    <!-- Navbar -->
-    <nav class="bg-white border-b border-gray-200 px-4 py-3">
-      <div class="flex flex-wrap justify-between items-center">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl">🏢</span>
-          <span class="text-xl font-semibold text-gray-900">GeneradorAutoPolizas</span>
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
+    <div class="flex flex-wrap justify-between items-center">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span class="text-xl font-semibold text-gray-900">GeneradorAutoPolizas</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="empresaBadge" class="hidden text-sm font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full"></span>
+        <span id="statusBadge" class="text-sm font-medium px-3 py-1 rounded-full bg-red-100 text-red-700">● Desconectado</span>
+        <button id="btnCerrar" class="hidden text-sm text-red-600 hover:text-red-800 font-medium">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto mt-8 px-4">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Generador Automático de Pólizas</h1>
+      <p class="text-gray-500 text-lg">Selecciona archivos XML de CFDI y genera pólizas contables en Contpaqi Contabilidad</p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <a href="/pages/sesion.html" class="group block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-3 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
+            <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">Conectar con Contpaqi</h2>
+            <p class="text-sm text-gray-500">Iniciar sesión SDK, seleccionar empresa y abrir conexión</p>
+          </div>
         </div>
-        <div class="flex items-center gap-4">
-          <span id="empresaBadge" class="hidden text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full"></span>
-          <span id="statusBadge" class="text-sm px-3 py-1 rounded-full bg-red-100 text-red-700">● Desconectado</span>
-          <button id="btnCerrar" class="hidden text-sm text-red-600 hover:text-red-800 font-medium">Cerrar sesión</button>
+      </a>
+
+      <a id="cardSingle" href="/pages/seleccion-xml.html" class="group block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all opacity-50 pointer-events-none">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-3 bg-green-50 rounded-lg group-hover:bg-green-100 transition-colors">
+            <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">Crear una póliza</h2>
+            <p class="text-sm text-gray-500">Sube un XML CFDI y genera su póliza automáticamente</p>
+          </div>
         </div>
-      </div>
-    </nav>
+      </a>
 
-    <!-- Main Content -->
-    <main class="max-w-3xl mx-auto mt-10 px-4">
-      <!-- Welcome -->
-      <div class="text-center mb-10">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Generador Automático de Pólizas</h1>
-        <p class="text-gray-600">Selecciona archivos XML de CFDI y genera pólizas contables en Contpaqi Contabilidad</p>
-      </div>
-
-      <!-- Action Cards -->
-      <div class="grid gap-4">
-        <a href="/pages/sesion.html" class="block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl">🔌</span>
-            <div>
-              <h2 class="text-lg font-semibold text-gray-900">Conectar con Contpaqi</h2>
-              <p class="text-sm text-gray-600">Iniciar sesión SDK, seleccionar empresa y abrir conexión</p>
-            </div>
+      <a id="cardBatch" href="/pages/seleccion-xml.html?batch=1" class="group block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all opacity-50 pointer-events-none">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-3 bg-indigo-50 rounded-lg group-hover:bg-indigo-100 transition-colors">
+            <svg class="w-7 h-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
           </div>
-        </a>
-
-        <a href="/pages/seleccion-xml.html" class="block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl">📄</span>
-            <div>
-              <h2 class="text-lg font-semibold text-gray-900">Crear una póliza desde CFDI</h2>
-              <p class="text-sm text-gray-600">Sube un XML y genera su póliza automáticamente</p>
-            </div>
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">Crear varias (batch)</h2>
+            <p class="text-sm text-gray-500">Sube múltiples XMLs y procésalos en lote</p>
           </div>
-        </a>
+        </div>
+      </a>
 
-        <a href="/pages/seleccion-xml.html?batch=1" class="block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl">📚</span>
-            <div>
-              <h2 class="text-lg font-semibold text-gray-900">Crear varias pólizas (batch)</h2>
-              <p class="text-sm text-gray-600">Sube múltiples XMLs y procésalos en lote</p>
-            </div>
+      <a id="cardImport" href="/pages/importacion.html" class="group block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all opacity-50 pointer-events-none">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-3 bg-amber-50 rounded-lg group-hover:bg-amber-100 transition-colors">
+            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
           </div>
-        </a>
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">Importar desde TXT</h2>
+            <p class="text-sm text-gray-500">Importa pólizas desde archivos .txt de Contpaqi</p>
+          </div>
+        </div>
+      </a>
 
-        <a href="/pages/cuentas.html" class="block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl">⚙️</span>
-            <div>
-              <h2 class="text-lg font-semibold text-gray-900">Configurar mapeo de cuentas</h2>
-              <p class="text-sm text-gray-600">Define qué cuentas contables usa cada tipo de CFDI</p>
-            </div>
+      <a id="cardConfig" href="/pages/cuentas.html" class="group block p-6 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all opacity-50 pointer-events-none">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-3 bg-purple-50 rounded-lg group-hover:bg-purple-100 transition-colors">
+            <svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
           </div>
-        </a>
-      </div>
-    </main>
-  </div>
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">Configurar cuentas</h2>
+            <p class="text-sm text-gray-500">Define el mapeo de cuentas contables por tipo de CFDI</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </main>
 
   <script src="/js/api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
@@ -86,21 +114,29 @@
         const badge = document.getElementById('statusBadge');
         const cerrarBtn = document.getElementById('btnCerrar');
         const empresaBadge = document.getElementById('empresaBadge');
+        const connected = data.conectado && data.empresaAbierta;
 
-        if (data.conectado && data.empresaAbierta) {
-          badge.className = 'text-sm px-3 py-1 rounded-full bg-green-100 text-green-700';
+        ['cardSingle','cardBatch','cardImport','cardConfig'].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.toggle('opacity-50', !connected);
+          el.classList.toggle('pointer-events-none', !connected);
+          el.classList.toggle('cursor-default', !connected);
+        });
+
+        if (connected) {
+          badge.className = 'text-sm font-medium px-3 py-1 rounded-full bg-green-100 text-green-700';
           badge.textContent = '● Conectado';
-          empresaBadge.className = 'text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full';
+          empresaBadge.className = 'text-sm font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full';
           empresaBadge.textContent = data.empresaAbierta;
           empresaBadge.classList.remove('hidden');
           cerrarBtn.classList.remove('hidden');
         } else if (data.conectado) {
-          badge.className = 'text-sm px-3 py-1 rounded-full bg-yellow-100 text-yellow-700';
-          badge.textContent = '● Conectado (sin empresa)';
+          badge.className = 'text-sm font-medium px-3 py-1 rounded-full bg-yellow-100 text-yellow-700';
+          badge.textContent = '● Sin empresa';
           empresaBadge.classList.add('hidden');
           cerrarBtn.classList.add('hidden');
         } else {
-          badge.className = 'text-sm px-3 py-1 rounded-full bg-red-100 text-red-700';
+          badge.className = 'text-sm font-medium px-3 py-1 rounded-full bg-red-100 text-red-700';
           badge.textContent = '● Desconectado';
           empresaBadge.classList.add('hidden');
           cerrarBtn.classList.add('hidden');

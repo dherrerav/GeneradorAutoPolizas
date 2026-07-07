@@ -1,76 +1,101 @@
 let polizasData = [];
 let archivoActual = '';
 
-document.getElementById('btnListar').addEventListener('click', listarArchivos);
-document.getElementById('selectAll').addEventListener('change', toggleSelectAll);
-document.getElementById('btnImportar').addEventListener('click', importarSeleccionadas);
+function mostrarStep(n) {
+  document.getElementById('step1').classList.toggle('hidden', n !== 1);
+  document.getElementById('step2').classList.toggle('hidden', n !== 2);
+  document.getElementById('step3').classList.toggle('hidden', n !== 3);
+}
 
-async function listarArchivos() {
-  const dir = document.getElementById('dirSource').value.trim();
-  if (!dir) return mostrarError('Ingrese un directorio');
+document.addEventListener('DOMContentLoaded', () => {
+  cargarEmpresas();
+  document.getElementById('cmbEmpresaOrigen').addEventListener('change', cargarArchivos);
+  document.getElementById('btnSiguiente1').addEventListener('click', () => previewArchivo(archivoActual));
+  document.getElementById('btnAtras2').addEventListener('click', () => mostrarStep(1));
+  document.getElementById('btnImportar').addEventListener('click', importarSeleccionadas);
+  document.getElementById('checkAll').addEventListener('change', toggleSelectAll);
+  document.getElementById('btnFinalizar').addEventListener('click', () => window.location.href = '/');
+});
 
+async function cargarEmpresas() {
   try {
-    const data = await API.get(`/api/importacion/archivos?directorio=${encodeURIComponent(dir)}`);
-    const container = document.getElementById('archivosContainer');
-    const list = document.getElementById('archivosList');
-    container.classList.remove('hidden');
-    list.innerHTML = '';
-
-    if (!data.archivos || data.archivos.length === 0) {
-      list.innerHTML = '<p class="text-gray-500 text-sm">No se encontraron archivos pólizas*.txt</p>';
-      return;
-    }
-
-    data.archivos.forEach(a => {
-      const size = a.tamano > 1024 * 1024
-        ? `${(a.tamano / 1024 / 1024).toFixed(1)} MB`
-        : `${(a.tamano / 1024).toFixed(0)} KB`;
-      const btn = document.createElement('button');
-      btn.className = 'w-full text-left p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all';
-      btn.innerHTML = `
-        <div class="flex justify-between items-center">
-          <span class="font-medium text-gray-900">${a.nombre}</span>
-          <span class="text-xs text-gray-500">${size}</span>
-        </div>
-      `;
-      btn.addEventListener('click', () => previewArchivo(a.ruta));
-      list.appendChild(btn);
+    const empresas = await API.get('/api/sesion/empresas');
+    const select = document.getElementById('cmbEmpresaOrigen');
+    select.innerHTML = '<option value="">Seleccione empresa</option>';
+    empresas.forEach(emp => {
+      const opt = document.createElement('option');
+      opt.value = emp;
+      opt.textContent = emp;
+      select.appendChild(opt);
     });
   } catch (e) {
-    mostrarError(e.message || e);
+    console.error(e);
+  }
+}
+
+async function cargarArchivos() {
+  const empresa = document.getElementById('cmbEmpresaOrigen').value;
+  const select = document.getElementById('cmbArchivo');
+  select.innerHTML = '<option value="">Cargando...</option>';
+  select.disabled = true;
+  document.getElementById('btnSiguiente1').disabled = true;
+
+  if (!empresa) {
+    select.innerHTML = '<option value="">Seleccione una empresa primero</option>';
+    select.disabled = true;
+    return;
+  }
+
+  try {
+    const dir = `C:\\Compac\\Empresas\\${empresa}`;
+    const data = await API.get(`/api/importacion/archivos?directorio=${encodeURIComponent(dir)}`);
+    select.innerHTML = '';
+    if (!data.archivos || data.archivos.length === 0) {
+      select.innerHTML = '<option value="">No se encontraron archivos pólizas*.txt</option>';
+      select.disabled = true;
+      return;
+    }
+    data.archivos.forEach(a => {
+      const opt = document.createElement('option');
+      opt.value = a.ruta;
+      opt.textContent = `${a.nombre} (${a.tamano > 1048576 ? (a.tamano / 1048576).toFixed(1) + ' MB' : (a.tamano / 1024).toFixed(0) + ' KB'})`;
+      select.appendChild(opt);
+    });
+    select.disabled = false;
+    archivoActual = data.archivos[0].ruta;
+    select.addEventListener('change', () => { archivoActual = select.value; });
+    document.getElementById('btnSiguiente1').disabled = false;
+  } catch (e) {
+    select.innerHTML = '<option value="">Error al cargar archivos</option>';
+    select.disabled = true;
   }
 }
 
 async function previewArchivo(ruta) {
-  archivoActual = ruta;
-  document.getElementById('stepPreview').classList.remove('hidden');
-  document.getElementById('polizasBody').innerHTML = '<tr><td colspan="8" class="text-center py-4 text-gray-500">Cargando...</td></tr>';
+  if (!ruta) { mostrarAlert('error', 'Seleccione un archivo'); return; }
+  mostrarStep(2);
+  document.getElementById('previewBody').innerHTML = '<tr><td colspan="7" class="text-center py-4 text-gray-500">Cargando...</td></tr>';
 
   try {
     const data = await API.get(`/api/importacion/preview?ruta=${encodeURIComponent(ruta)}`);
     polizasData = data.polizas;
+    document.getElementById('lblSeleccion').textContent = `${data.totalPolizas} pólizas encontradas`;
 
-    document.getElementById('totalBadge').textContent = `${data.totalPolizas} pólizas`;
-    document.getElementById('totalBadge').classList.remove('hidden');
-
-    const tbody = document.getElementById('polizasBody');
+    const tbody = document.getElementById('previewBody');
     tbody.innerHTML = '';
 
     polizasData.forEach((p, i) => {
-      const total = p.totalCargos;
+      const total = p.totalCargos || 0;
       const tr = document.createElement('tr');
       tr.className = 'border-b border-gray-100 hover:bg-gray-50';
       tr.innerHTML = `
-        <td class="px-3 py-2"><input type="checkbox" class="poliza-check w-4 h-4 text-blue-600 rounded border-gray-300" data-index="${i}" checked></td>
-        <td class="px-3 py-2 text-gray-900 whitespace-nowrap">${p.fecha}</td>
-        <td class="px-3 py-2">
-          <span class="text-xs font-medium px-2 py-0.5 rounded-full ${tipoColor(p.tipoPoliza)}">${p.tipoTexto}</span>
-        </td>
-        <td class="px-3 py-2 font-mono text-sm">${p.folio}</td>
-        <td class="px-3 py-2 max-w-md truncate" title="${escapeHtml(p.concepto)}">${escapeHtml(p.concepto)}</td>
-        <td class="px-3 py-2 text-right font-mono text-sm">${p.movimientos.length}</td>
-        <td class="px-3 py-2 text-right font-mono text-sm">$${formatNum(total)}</td>
-        <td class="px-3 py-2 text-xs text-gray-400 font-mono" title="${p.uuid || ''}">${(p.uuid || '').slice(0, 8)}...</td>
+        <td class="px-4 py-3"><input type="checkbox" class="poliza-check w-4 h-4 text-blue-600 rounded" data-index="${i}" checked></td>
+        <td class="px-4 py-3 text-gray-900">${i + 1}</td>
+        <td class="px-4 py-3 whitespace-nowrap">${p.fecha}</td>
+        <td class="px-4 py-3"><span class="text-xs font-medium px-2 py-0.5 rounded-full ${tipoColor(p.tipoPoliza)}">${tipoTexto(p.tipoPoliza)}</span></td>
+        <td class="px-4 py-3 font-mono text-sm">${p.folio}</td>
+        <td class="px-4 py-3 text-center text-sm">${p.movimientos.length}</td>
+        <td class="px-4 py-3 text-right font-mono text-sm">$${formatNum(total)}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -78,10 +103,9 @@ async function previewArchivo(ruta) {
     document.querySelectorAll('.poliza-check').forEach(cb => {
       cb.addEventListener('change', actualizarSeleccion);
     });
-
-    actualizarStatusEmpresa();
+    actualizarSeleccion();
   } catch (e) {
-    document.getElementById('polizasBody').innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">Error: ${escapeHtml(e.message || e)}</td></tr>`;
+    document.getElementById('previewBody').innerHTML = `<tr><td colspan="7" class="text-center py-4 text-red-500">Error: ${e.message || e}</td></tr>`;
   }
 }
 
@@ -91,16 +115,9 @@ function toggleSelectAll(e) {
 }
 
 function actualizarSeleccion() {
-  const total = document.querySelectorAll('.poliza-check').length;
   const selected = document.querySelectorAll('.poliza-check:checked').length;
-  const badge = document.getElementById('selectedBadge');
-  if (selected > 0) {
-    badge.textContent = `${selected} seleccionadas`;
-    badge.classList.remove('hidden');
-  } else {
-    badge.classList.add('hidden');
-  }
   document.getElementById('btnImportar').disabled = selected === 0;
+  document.getElementById('btnImportar').textContent = `Importar ${selected} pólizas`;
 }
 
 async function importarSeleccionadas() {
@@ -108,19 +125,15 @@ async function importarSeleccionadas() {
   document.querySelectorAll('.poliza-check:checked').forEach(cb => {
     indices.push(parseInt(cb.dataset.index));
   });
-
   if (indices.length === 0) return;
 
-  document.getElementById('stepProgress').classList.remove('hidden');
-  document.getElementById('progressContainer').classList.remove('hidden');
-  document.getElementById('resultadosContainer').classList.add('hidden');
-  document.getElementById('resumenBox').classList.add('hidden');
-  document.getElementById('btnImportar').disabled = true;
-
+  mostrarStep(3);
   const bar = document.getElementById('progressBar');
   const text = document.getElementById('progressText');
+  const tbody = document.getElementById('resultsBody');
+  tbody.innerHTML = '';
   bar.style.width = '0%';
-  text.textContent = 'Importando... 0%';
+  text.textContent = '0 / ' + indices.length;
 
   try {
     const data = await API.post('/api/importacion/importar', {
@@ -131,58 +144,25 @@ async function importarSeleccionadas() {
     bar.style.width = '100%';
     text.textContent = 'Completado';
 
-    const container = document.getElementById('resultadosContainer');
-    const list = document.getElementById('resultadosList');
-    container.classList.remove('hidden');
-    list.innerHTML = '';
-
     data.resultados.forEach(r => {
-      const div = document.createElement('div');
-      div.className = `p-3 rounded-lg text-sm border ${r.exitoso ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`;
-      div.innerHTML = `
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="font-medium ${r.exitoso ? 'text-green-700' : 'text-red-700'}">${r.exitoso ? '✅' : '❌'} Folio ${r.folio}</span>
-            <p class="text-gray-600 text-xs mt-0.5">${escapeHtml(r.concepto.slice(0, 80))}</p>
-          </div>
-          <span class="text-xs ${r.exitoso ? 'text-green-600' : 'text-red-600'}">${escapeHtml(r.mensaje)}</span>
-        </div>
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-gray-100';
+      tr.innerHTML = `
+        <td class="px-4 py-3">${r.indice + 1}</td>
+        <td class="px-4 py-3 font-mono">${r.folio || '-'}</td>
+        <td class="px-4 py-3 whitespace-nowrap">${r.fecha || ''}</td>
+        <td class="px-4 py-3 text-sm truncate max-w-xs">${r.concepto ? r.concepto.slice(0, 60) : ''}</td>
+        <td class="px-4 py-3">
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full ${r.exitoso ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+            ${r.exitoso ? '✅ Creada' : '❌ ' + (r.mensaje || 'Error')}
+          </span>
+        </td>
       `;
-      list.appendChild(div);
+      tbody.appendChild(tr);
     });
-
-    const resumen = document.getElementById('resumenBox');
-    resumen.classList.remove('hidden');
-    if (data.errores === 0) {
-      resumen.className = 'mt-6 p-4 rounded-lg text-sm bg-green-100 text-green-700';
-      resumen.textContent = `Importación completada: ${data.importadas} de ${data.total} pólizas creadas correctamente.`;
-    } else {
-      resumen.className = 'mt-6 p-4 rounded-lg text-sm bg-yellow-100 text-yellow-700';
-      resumen.textContent = `Importación finalizada: ${data.importadas} exitosas, ${data.errores} errores de ${data.total} total.`;
-    }
   } catch (e) {
-    bar.style.width = '0%';
     text.textContent = 'Error';
-    mostrarError(e.message || e);
-  }
-
-  document.getElementById('btnImportar').disabled = false;
-}
-
-async function actualizarStatusEmpresa() {
-  try {
-    const data = await API.get('/api/sesion/status');
-    const el = document.getElementById('estadoEmpresa');
-    if (data.empresaAbierta) {
-      el.textContent = `Empresa destino: ${data.empresaAbierta}`;
-      el.className = 'text-sm text-green-600 self-center font-medium';
-    } else {
-      el.textContent = '⚠️ No hay empresa abierta. Abra una empresa en Conexión primero.';
-      el.className = 'text-sm text-red-600 self-center font-medium';
-      document.getElementById('btnImportar').disabled = true;
-    }
-  } catch (e) {
-    console.error(e);
+    mostrarAlert('error', e.message || e);
   }
 }
 
@@ -195,23 +175,20 @@ function tipoColor(tipo) {
   }
 }
 
-function formatNum(n) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function tipoTexto(tipo) {
+  switch (tipo) {
+    case 1: return 'INGRESOS';
+    case 2: return 'EGRESOS';
+    case 3: return 'DIARIO';
+    default: return 'TIPO ' + tipo;
+  }
 }
 
-function escapeHtml(s) {
-  if (!s) return '';
-  const div = document.createElement('div');
-  div.textContent = s;
-  return div.innerHTML;
-}
+function formatNum(n) { return Number(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
-function mostrarError(msg) {
-  const text = typeof msg === 'string' ? msg : msg.message || 'Error desconocido';
-  const div = document.createElement('div');
-  div.className = 'p-4 rounded-lg text-sm bg-red-100 text-red-700 border border-red-200 mb-4';
-  div.textContent = '⚠️ ' + text;
-  const main = document.querySelector('main');
-  main.insertBefore(div, main.firstChild);
-  setTimeout(() => div.remove(), 8000);
+function mostrarAlert(tipo, msg) {
+  const box = document.getElementById('alertBox');
+  box.className = `p-4 rounded-lg border text-sm ${tipo === 'error' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-green-50 text-green-700 border-green-200'}`;
+  box.textContent = msg;
+  box.classList.remove('hidden');
 }

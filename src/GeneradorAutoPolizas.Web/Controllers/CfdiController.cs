@@ -40,4 +40,55 @@ public class CfdiController : ControllerBase
             return BadRequest(new { error = $"Error al parsear CFDI: {ex.Message}" });
         }
     }
+
+    [HttpPost("parsear-ruta")]
+    public IActionResult ParsearRuta([FromBody] ParsearRutaRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Ruta) || !System.IO.File.Exists(request.Ruta))
+            return BadRequest(new { error = "Archivo no encontrado" });
+
+        try
+        {
+            var cfdi = LectorCFDI.Leer(request.Ruta);
+            return Ok(cfdi);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { error = $"Error al parsear CFDI: {ex.Message}" });
+        }
+    }
+
+    [HttpPost("procesar-carpeta")]
+    public IActionResult ProcesarCarpeta([FromBody] ProcesarCarpetaRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Directorio) || !Directory.Exists(request.Directorio))
+            return BadRequest(new { error = "Directorio no encontrado" });
+
+        var exitosos = new List<object>();
+        var errores = new List<object>();
+        foreach (var archivo in Directory.GetFiles(request.Directorio, "*.xml"))
+        {
+            try
+            {
+                var cfdi = LectorCFDI.Leer(archivo);
+                exitosos.Add(new { archivo = Path.GetFileName(archivo), uuid = cfdi.UUID, emisor = cfdi.NombreEmisor, total = cfdi.Total, tipo = cfdi.TipoDeComprobante });
+            }
+            catch (Exception ex)
+            {
+                errores.Add(new { archivo = Path.GetFileName(archivo), error = ex.Message });
+            }
+        }
+
+        return Ok(new { total = exitosos.Count + errores.Count, exitosos, errores });
+    }
+}
+
+public class ParsearRutaRequest
+{
+    public string Ruta { get; set; } = "";
+}
+
+public class ProcesarCarpetaRequest
+{
+    public string Directorio { get; set; } = "";
 }

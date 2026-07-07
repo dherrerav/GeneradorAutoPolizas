@@ -1,27 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
   const btnConectar = document.getElementById('btnConectar');
   const btnFirmar = document.getElementById('btnFirmar');
+  const btnVerificarFirma = document.getElementById('btnVerificarFirma');
   const btnAbrir = document.getElementById('btnAbrir');
   const btnContinuar = document.getElementById('btnContinuar');
   const cmbEmpresas = document.getElementById('cmbEmpresas');
   const resultBox = document.getElementById('resultBox');
+  const stepBadge = [1,2,3].map(i => document.getElementById(`step${i}Badge`));
+  const stepLabel = [1,2,3].map(i => document.getElementById(`step${i}Label`));
 
   function mostrarResultado(tipo, mensaje) {
-    resultBox.className = `p-4 rounded-lg text-sm ${tipo === 'ok' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`;
+    const colors = { ok: 'bg-green-50 text-green-700 border-green-200', error: 'bg-red-50 text-red-700 border-red-200', info: 'bg-blue-50 text-blue-700 border-blue-200' };
+    resultBox.className = `p-4 rounded-lg border text-sm ${colors[tipo] || colors.info}`;
     resultBox.textContent = mensaje;
     resultBox.classList.remove('hidden');
   }
 
   function actualizarSteps(status) {
-    const s1 = document.getElementById('step1Status');
-    const s2 = document.getElementById('step2Status');
-    const s3 = document.getElementById('step3Status');
-    s1.textContent = status.conectado ? '✅ Listo' : 'Pendiente';
-    s1.className = `text-sm px-2 py-1 rounded-full ${status.conectado ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`;
-    s2.textContent = status.usuarioIngresado ? '✅ Listo' : 'Pendiente';
-    s2.className = `text-sm px-2 py-1 rounded-full ${status.usuarioIngresado ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`;
-    s3.textContent = status.empresaAbierta ? '✅ Listo' : 'Pendiente';
-    s3.className = `text-sm px-2 py-1 rounded-full ${status.empresaAbierta ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`;
+    const done = (n, ok) => {
+      stepBadge[n-1].className = `flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full text-white text-xs font-bold ${ok ? 'bg-green-500' : 'bg-gray-100 text-gray-500'}`;
+      stepBadge[n-1].textContent = ok ? '✓' : n;
+      stepLabel[n-1].className = ok ? 'text-green-600 font-medium' : 'text-gray-500';
+    };
+    done(1, status.conectado);
+    done(2, status.usuarioIngresado);
+    done(3, !!status.empresaAbierta);
 
     btnFirmar.disabled = !status.conectado;
     cmbEmpresas.disabled = !status.usuarioIngresado;
@@ -56,18 +59,27 @@ document.addEventListener('DOMContentLoaded', () => {
   btnFirmar.addEventListener('click', async () => {
     try {
       btnFirmar.disabled = true;
-      btnFirmar.textContent = 'Firmando...';
+      btnFirmar.textContent = 'Solicitando...';
       const data = await API.post('/api/sesion/firmar');
-      mostrarResultado('ok', data.mensaje);
+      mostrarResultado('info', data.mensaje || 'Revise su escritorio de Windows');
+      btnFirmar.textContent = 'Iniciar Sesión (reenviar)';
+      btnVerificarFirma.classList.remove('hidden');
       await cargarStatus();
       await cargarEmpresas();
     } catch (e) {
       mostrarResultado('error', typeof e === 'string' ? e : 'Error al firmar');
     } finally {
       btnFirmar.disabled = false;
-      btnFirmar.textContent = 'Iniciar Sesión Contpaqi';
     }
   });
+
+  if (btnVerificarFirma) {
+    btnVerificarFirma.addEventListener('click', async () => {
+      await cargarStatus();
+      await cargarEmpresas();
+      mostrarResultado('info', 'Estado actualizado');
+    });
+  }
 
   async function cargarEmpresas() {
     try {

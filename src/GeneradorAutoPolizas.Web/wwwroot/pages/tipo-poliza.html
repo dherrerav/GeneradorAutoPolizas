@@ -8,40 +8,48 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
     <div class="flex items-center gap-3">
-      <a href="javascript:history.back()" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
-      <span class="text-2xl">📋</span>
+      <a href="/pages/seleccion-xml.html" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Atrás</a>
+      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
       <span class="text-xl font-semibold text-gray-900">Tipo de Póliza</span>
     </div>
   </nav>
 
-  <main class="max-w-xl mx-auto mt-10 px-4" id="app">
-    <div id="loading" class="text-center py-10 text-gray-500">Cargando datos del CFDI...</div>
+  <main class="max-w-lg mx-auto mt-8 px-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-8">
+      <h2 class="text-lg font-semibold text-gray-900 mb-2">Confirmar tipo de póliza</h2>
+      <p class="text-sm text-gray-500 mb-6">Selecciona el tipo de póliza contable para los CFDI seleccionados</p>
 
-    <div id="content" class="hidden space-y-6">
-      <div class="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 class="font-medium text-gray-900 mb-4">Archivo seleccionado</h3>
-        <p id="fileName" class="text-sm text-gray-600"></p>
-        <p id="fileUuid" class="text-sm text-gray-600 mt-1"></p>
-        <p id="fileTotal" class="text-sm text-gray-600 mt-1"></p>
+      <div id="tipoContainer" class="space-y-3">
+        <label class="flex items-center gap-4 p-4 rounded-lg border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors has-checked:border-blue-500 has-checked:bg-blue-50">
+          <input type="radio" name="tipo" value="1" checked class="w-4 h-4 text-blue-600">
+          <div>
+            <span class="font-medium text-gray-900">Ingresos</span>
+            <p class="text-sm text-gray-500">CFDI de tipo Ingreso (I)</p>
+          </div>
+        </label>
+        <label class="flex items-center gap-4 p-4 rounded-lg border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors">
+          <input type="radio" name="tipo" value="2" class="w-4 h-4 text-blue-600">
+          <div>
+            <span class="font-medium text-gray-900">Egresos</span>
+            <p class="text-sm text-gray-500">CFDI de tipo Egreso (E)</p>
+          </div>
+        </label>
+        <label class="flex items-center gap-4 p-4 rounded-lg border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors">
+          <input type="radio" name="tipo" value="3" class="w-4 h-4 text-blue-600">
+          <div>
+            <span class="font-medium text-gray-900">Diario</span>
+            <p class="text-sm text-gray-500">CFDI de tipo Pago (P) / Nómina (N)</p>
+          </div>
+        </label>
       </div>
 
-      <div class="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 class="font-medium text-gray-900 mb-2">Tipo de póliza detectado</h3>
-        <p id="detectedType" class="text-sm text-gray-500 mb-4"></p>
-        <select id="cmbTipoPoliza" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-          <option value="1">INGRESOS</option>
-          <option value="2">EGRESOS</option>
-          <option value="3">DIARIO</option>
-        </select>
-      </div>
-
-      <div class="flex gap-3">
-        <button id="btnContinuar" class="flex-1 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
-          Ver resumen &raquo;
-        </button>
-      </div>
+      <button id="btnContinuar" class="mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300">
+        Continuar
+      </button>
     </div>
   </main>
 

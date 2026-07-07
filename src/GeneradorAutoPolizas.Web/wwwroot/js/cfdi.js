@@ -47,10 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (!batchMode && xmlFiles.length > 1) {
-      mostrarError('Modo individual: solo puedes seleccionar un XML. Usa "Crear varias pólizas" para múltiples.');
-      return;
-    }
+    // Allow any number of files — downstream handles single vs batch
 
     archivos = xmlFiles;
     renderizarLista();

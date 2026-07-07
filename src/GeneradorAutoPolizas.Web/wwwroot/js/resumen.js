@@ -1,26 +1,18 @@
 const TIPOS_POLIZA = { 'I': 1, 'E': 2, 'P': 3, 'N': 3, 'T': 3 };
 const NOMBRES_TIPO = { 1: 'INGRESOS', 2: 'EGRESOS', 3: 'DIARIO' };
-const DESCRIPCIONES_CUENTAS = {
-  '1000001': 'CAJA', '1020001': 'BANCOS', '1050001': 'CLIENTES',
-  '1190001': 'IVA ACREDITABLE', '2090001': 'IVA POR PAGAR',
-  '2100001': 'PROVEEDORES', '4010001': 'INGRESOS POR VENTAS',
-  '6010001': 'GASTOS DE OPERACIÓN'
-};
 
 document.addEventListener('DOMContentLoaded', () => {
   const cfdisData = sessionStorage.getItem('cfdis');
-  if (!cfdisData) {
-    window.location.href = '/pages/seleccion-xml.html';
-    return;
-  }
+  if (!cfdisData) { window.location.href = '/pages/seleccion-xml.html'; return; }
 
   const cfdis = JSON.parse(cfdisData);
   const batchMode = cfdis.length > 1;
   let resultados = cfdis.map(() => null);
 
   if (batchMode) {
-    document.getElementById('batchSection').classList.remove('hidden');
-    document.querySelector('h3:first-of-type').closest('.bg-white')?.classList.add('hidden');
+    document.getElementById('summaryCard').classList.add('hidden');
+    document.getElementById('alertBox').classList.add('hidden');
+    document.getElementById('btnCrear').classList.add('hidden');
     renderBatchTable(cfdis);
     cargarPreviewsBatch(cfdis, resultados);
   } else {
@@ -30,29 +22,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('btnCrear').addEventListener('click', async () => {
-    if (batchMode) {
-      await crearBatch(cfdis, resultados);
-    } else {
-      await crearIndividual(cfdis[0]);
-    }
+    if (batchMode) await crearBatch(cfdis, resultados);
+    else await crearIndividual(cfdis[0]);
   });
 
-  document.getElementById('btnCancelar').addEventListener('click', () => {
-    window.location.href = '/';
-  });
+  document.getElementById('btnVolver').addEventListener('click', () => window.location.href = '/');
+  document.getElementById('btnBatchOk')?.addEventListener('click', () => window.location.href = '/');
 });
 
 async function cargarPreview(cfdi, tipoPoliza) {
-  document.getElementById('loading').classList.add('hidden');
-  document.getElementById('content').classList.remove('hidden');
-
-  document.getElementById('fileName').textContent = cfdi.xmlRawPath?.split(/[/\\]/).pop() || 'Archivo XML';
-  document.getElementById('fileUuid').textContent = cfdi.uuid || 'N/A';
-  document.getElementById('emisor').textContent = `${cfdi.nombreEmisor} (${cfdi.rfcEmisor})`;
-  document.getElementById('receptor').textContent = `${cfdi.nombreReceptor} (${cfdi.rfcReceptor})`;
-  document.getElementById('total').textContent = `$${Number(cfdi.total).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-  document.getElementById('tipoPolizaBadge').textContent = NOMBRES_TIPO[tipoPoliza] || 'DIARIO';
-  document.getElementById('concepto').textContent = `CFDI UUID: ${cfdi.uuid} - ${cfdi.nombreEmisor}`;
+  document.getElementById('summaryCard').classList.remove('hidden');
+  document.getElementById('lblUuid').textContent = cfdi.uuid || 'N/A';
+  document.getElementById('lblTipo').textContent = NOMBRES_TIPO[tipoPoliza] || 'DIARIO';
+  document.getElementById('lblEmisor').textContent = cfdi.nombreEmisor || 'N/A';
+  document.getElementById('lblTotal').textContent = `$${Number(cfdi.total).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+  document.getElementById('lblConcepto').textContent = `CFDI UUID: ${cfdi.uuid} - ${cfdi.nombreEmisor}`;
 
   try {
     const preview = await API.post('/api/poliza/preview', { cfdi, tipoPoliza });
@@ -71,7 +55,6 @@ function renderMovimientos(movimientos) {
     tr.innerHTML = `
       <td class="px-4 py-3">${m.numMovto}</td>
       <td class="px-4 py-3 font-mono">${m.codigoCuenta}</td>
-      <td class="px-4 py-3">${DESCRIPCIONES_CUENTAS[m.codigoCuenta] || ''}</td>
       <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded-full ${m.tipoMovto === 1 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}">${m.tipoMovto === 1 ? 'CARGO' : 'ABONO'}</span></td>
       <td class="px-4 py-3 text-right font-mono">$${Number(m.importe).toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
     `;
@@ -80,9 +63,7 @@ function renderMovimientos(movimientos) {
 }
 
 function renderBatchTable(cfdis) {
-  document.getElementById('loading').classList.add('hidden');
-  document.getElementById('content').classList.remove('hidden');
-
+  document.getElementById('summaryCard').classList.add('hidden');
   const tbody = document.getElementById('batchBody');
   tbody.innerHTML = '';
   cfdis.forEach((cfdi, i) => {
@@ -91,18 +72,16 @@ function renderBatchTable(cfdis) {
     tr.className = 'border-b border-gray-100';
     tr.dataset.index = i;
     tr.innerHTML = `
-      <td class="px-4 py-3"><input type="checkbox" class="batch-checkbox" checked data-index="${i}"></td>
-      <td class="px-4 py-3">${cfdi.xmlRawPath?.split(/[/\\]/).pop() || 'XML'}</td>
-      <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-700">${NOMBRES_TIPO[tipo]}</span></td>
-      <td class="px-4 py-3 text-right">$${Number(cfdi.total).toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-      <td class="px-4 py-3 status-col">⏳ Pendiente</td>
+      <td class="px-4 py-3">${i + 1}</td>
+      <td class="px-4 py-3 text-xs font-mono">${(cfdi.uuid || '?').substring(0, 8)}...</td>
+      <td class="px-4 py-3 text-sm truncate max-w-[200px]">${cfdi.nombreEmisor || ''}</td>
+      <td class="px-4 py-3 text-right text-sm">$${Number(cfdi.total).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+      <td class="px-4 py-3 status-col text-gray-400 text-sm">Pendiente</td>
+      <td class="px-4 py-3 folio-col text-gray-400 text-sm">-</td>
     `;
     tbody.appendChild(tr);
   });
-
-  document.getElementById('selectAll').addEventListener('change', (e) => {
-    document.querySelectorAll('.batch-checkbox').forEach(cb => cb.checked = e.target.checked);
-  });
+  document.getElementById('batchResult').classList.remove('hidden');
 }
 
 async function cargarPreviewsBatch(cfdis, resultados) {
@@ -113,16 +92,10 @@ async function cargarPreviewsBatch(cfdis, resultados) {
       const preview = await API.post('/api/poliza/preview', { cfdi, tipoPoliza: tipo });
       resultados[i] = preview;
       const row = document.querySelector(`#batchBody tr[data-index="${i}"] .status-col`);
-      if (row) {
-        row.textContent = '✅ Listo';
-        row.className = 'px-4 py-3 status-col text-green-600';
-      }
+      if (row) { row.textContent = '✅ Listo'; row.className = 'px-4 py-3 status-col text-green-600 text-sm'; }
     } catch (e) {
       const row = document.querySelector(`#batchBody tr[data-index="${i}"] .status-col`);
-      if (row) {
-        row.textContent = '❌ Error';
-        row.className = 'px-4 py-3 status-col text-red-600';
-      }
+      if (row) { row.textContent = '❌ Error'; row.className = 'px-4 py-3 status-col text-red-600 text-sm'; }
     }
   }
 }
@@ -130,72 +103,69 @@ async function cargarPreviewsBatch(cfdis, resultados) {
 async function crearIndividual(cfdi) {
   const btn = document.getElementById('btnCrear');
   btn.disabled = true;
-  btn.textContent = 'Creando...';
-  const resultBox = document.getElementById('resultBox');
+  btn.innerHTML = 'Creando...';
+  const alertBox = document.getElementById('alertBox');
 
   try {
     const tipoPoliza = cfdi.tipoPolizaSeleccionado || TIPOS_POLIZA[cfdi.tipoDeComprobante] || 3;
     const res = await API.post('/api/poliza/crear', { cfdi, tipoPoliza });
-    resultBox.className = 'p-4 rounded-lg text-sm bg-green-50 text-green-700 border border-green-200';
-    resultBox.textContent = `✅ ${res.mensaje}`;
-    resultBox.classList.remove('hidden');
+    alertBox.className = 'mt-6 p-4 rounded-lg border text-sm bg-green-50 text-green-700 border-green-200';
+    alertBox.textContent = `✅ ${res.mensaje}`;
+    alertBox.classList.remove('hidden');
     btn.textContent = '✓ Creada';
     sessionStorage.removeItem('cfdis');
   } catch (e) {
-    resultBox.className = 'p-4 rounded-lg text-sm bg-red-50 text-red-700 border border-red-200';
-    resultBox.textContent = `❌ ${typeof e === 'string' ? e : 'Error al crear póliza'}`;
-    resultBox.classList.remove('hidden');
+    alertBox.className = 'mt-6 p-4 rounded-lg border text-sm bg-red-50 text-red-700 border-red-200';
+    alertBox.textContent = `❌ ${typeof e === 'string' ? e : 'Error al crear póliza'}`;
+    alertBox.classList.remove('hidden');
     btn.disabled = false;
-    btn.textContent = 'Crear Póliza &raquo;';
+    btn.textContent = 'Crear Póliza';
   }
 }
 
 async function crearBatch(cfdis, resultados) {
   const btn = document.getElementById('btnCrear');
+  const btnVolver = document.getElementById('btnVolver');
   btn.disabled = true;
   btn.textContent = 'Creando...';
 
-  let creadas = 0;
-  let errores = 0;
+  let creadas = 0, errores = 0;
 
   for (let i = 0; i < cfdis.length; i++) {
-    const checkbox = document.querySelector(`#batchBody tr[data-index="${i}"] .batch-checkbox`);
-    if (!checkbox || !checkbox.checked) continue;
-
     const cfdi = cfdis[i];
     const tipo = cfdi.tipoPolizaSeleccionado || TIPOS_POLIZA[cfdi.tipoDeComprobante] || 3;
     const statusCol = document.querySelector(`#batchBody tr[data-index="${i}"] .status-col`);
+    const folioCol = document.querySelector(`#batchBody tr[data-index="${i}"] .folio-col`);
 
     try {
-      statusCol.textContent = '⏳ Creando...';
-      await API.post('/api/poliza/crear', { cfdi, tipoPoliza: tipo });
-      statusCol.textContent = '✅ Creada';
-      statusCol.className = 'px-4 py-3 status-col text-green-600';
+      if (statusCol) { statusCol.textContent = '⏳ Creando...'; statusCol.className = 'px-4 py-3 status-col text-amber-600 text-sm'; }
+      const res = await API.post('/api/poliza/crear', { cfdi, tipoPoliza: tipo });
+      if (statusCol) { statusCol.textContent = '✅ Creada'; statusCol.className = 'px-4 py-3 status-col text-green-600 text-sm'; }
+      if (folioCol) { folioCol.textContent = res.folio; folioCol.className = 'px-4 py-3 folio-col text-gray-900 font-mono text-sm'; }
       creadas++;
     } catch (e) {
-      statusCol.textContent = '❌ Error';
-      statusCol.className = 'px-4 py-3 status-col text-red-600';
+      if (statusCol) { statusCol.textContent = '❌ Error'; statusCol.className = 'px-4 py-3 status-col text-red-600 text-sm'; }
       errores++;
     }
   }
 
-  const resultBox = document.getElementById('resultBox');
-  resultBox.className = 'p-4 rounded-lg text-sm border';
+  const alertBox = document.getElementById('alertBox');
   if (errores === 0) {
-    resultBox.className += ' bg-green-50 text-green-700 border-green-200';
-    resultBox.textContent = `✅ ${creadas} póliza(s) creada(s) correctamente`;
+    alertBox.className = 'mt-6 p-4 rounded-lg border text-sm bg-green-50 text-green-700 border-green-200';
+    alertBox.textContent = `✅ ${creadas} póliza(s) creada(s) correctamente`;
   } else {
-    resultBox.className += ' bg-yellow-50 text-yellow-700 border-yellow-200';
-    resultBox.textContent = `⚠️ ${creadas} creada(s), ${errores} error(es)`;
+    alertBox.className = 'mt-6 p-4 rounded-lg border text-sm bg-yellow-50 text-yellow-700 border-yellow-200';
+    alertBox.textContent = `⚠️ ${creadas} creada(s), ${errores} error(es)`;
   }
-  resultBox.classList.remove('hidden');
+  alertBox.classList.remove('hidden');
   btn.textContent = '✓ Procesado';
+  btnVolver.textContent = 'Volver al inicio';
   sessionStorage.removeItem('cfdis');
 }
 
 function mostrarError(msg) {
-  const resultBox = document.getElementById('resultBox');
-  resultBox.className = 'p-4 rounded-lg text-sm bg-red-50 text-red-700 border border-red-200';
-  resultBox.textContent = `❌ ${msg}`;
-  resultBox.classList.remove('hidden');
+  const alertBox = document.getElementById('alertBox');
+  alertBox.className = 'mt-6 p-4 rounded-lg border text-sm bg-red-50 text-red-700 border-red-200';
+  alertBox.textContent = `❌ ${msg}`;
+  alertBox.classList.remove('hidden');
 }

@@ -451,12 +451,13 @@ Total movimiento: 273 caracteres.
 
 | # | Problema | Severidad | Estado |
 |---|----------|-----------|--------|
-| 1 | `SDK_Cuenta.Buscar()` es un stub — no implementado | Media | Pendiente |
-| 2 | Al importar TXT, SDK agrega `_CU-ADRE0` en pólizas INGRESO/EGRESO | Alta | Pendiente |
+| 1 | `SDK_Cuenta.Buscar()` usa file-based catalog en vez de SDK COM | Media | Resuelto (workaround) |
+| 2 | Al importar TXT, SDK agrega `_CU-ADRE0` en pólizas INGRESO/EGRESO | Alta | Resuelto (forzar tipo DIARIO 3) |
 | 3 | Cuadre de póliza: `poliza.Cuadre` es read-only, no se puede deshabilitar por SDK | Media | Pendiente |
 | 4 | Proyecto divergido entre WSL y Windows | Alta | Pendiente |
 | 5 | Preview no tiene paginación para archivos grandes (>500 pólizas) | Baja | Pendiente |
 | 6 | No se filtra por ejercicio — falla si el año no existe en empresa destino | Media | Pendiente |
+| 7 | `firmaUsuario()` abre diálogo modal en escritorio Windows — bloquea HTTP request | Alta | Resuelto (fire-and-forget + botón "Verificar Estado") |
 
 ---
 
@@ -500,11 +501,17 @@ Total movimiento: 273 caracteres.
 27. Página importacion.html con wizard 3 pasos
 28. `importacion.js` — lógica de UI
 
-### 🔄 Fase 6 — Correcciones y Pendientes
-29. Implementar `SDK_Cuenta.Buscar()` (actualmente stub)
-30. Resolver cuadre `_CU-ADRE0` en importación TXT
+### ✅ Fase 6 — Correcciones y Pendientes (COMPLETADA)
+29. Implementar `SDK_Cuenta.Buscar()` — file-based catalog, Latin-1, thread-safe cache
+30. Resolver cuadre `_CU-ADRE0` — forzar tipo DIARIO (3) en TXT import
 31. Sincronizar WSL ↔ Windows
-32. Unificar archivos comunes y limpiar duplicados
+
+### ✅ Fase 7 — SDK Restart Recovery & Batch Feb 2026 (COMPLETADA)
+32. Diagnóstico: SDK COM server caído requería matar procesos SDK y re-registrar
+33. `conexionActiva` en 0 tras restart → `iniciaConexion()` retorna null/void → quitado `int result` cast
+34. `abreEmpresa()` fallaba con java.lang.NullPointerException → `firmaUsuario()` requería diálogo en escritorio
+35. `firmaUsuario()` ahora fire-and-forget con botón "Verificar Estado" en UI
+36. **46/46 pólizas CFDI Feb 2026 creadas exitosamente** (folios 25174-25219)
 
 ---
 
@@ -538,3 +545,6 @@ Todas las pólizas creadas se registran en `%APPDATA%\GeneradorAutoPolizas\log_p
 - **Dos ubicaciones**: El proyecto existe en WSL y Windows. Editar siempre vía `/mnt/c/`. Sincronizar con `cp` después de ediciones.
 - **Compilar**: Usar `dotnet build` desde Windows PowerShell: `$env:PATH = 'C:\Program Files\dotnet;' + $env:PATH; dotnet build 'C:\Users\David Herrera\proyectos\contabilidad\src\GeneradorAutoPolizas.Web'`
 - **App URL**: `http://0.0.0.0:5000` (LAN; desde WSL usar `172.26.224.1:5000`).
+- **`firmaUsuario()` bloqueante**: Abre un diálogo modal de inicio de sesión en el escritorio de Windows. No debe llamarse desde el hilo HTTP porque bloquea. Implementado como fire-and-forget con botón "Verificar Estado" en UI. El usuario solo necesita firmar una vez por sesión de Contpaqi.
+- **Flujo correcto de sesión SDK**: `conexionActiva==0 ⇒ iniciaConexion()` → `conexionActiva==1 && usuarioIngresado==0 ⇒ firmaUsuario()` → `conexionActiva==1 && usuarioIngresado==1 ⇒ abreEmpresa()`. `abreEmpresa()` falla si `ingresoUsuario==0`.
+- **Reinicio completo tras caída SDK**: Si SDK deja de responder (`RPC_S_SERVER_UNAVAILABLE`), matar `SDKCONTPAQNG.exe` y `CONTPAQ_I_SERVIDOR*`, ejecutar `SDKCONTPAQNG.exe /regserver`, reiniciar dotnet.

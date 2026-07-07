@@ -3,94 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Importar Pólizas - GeneradorAutoPolizas</title>
+  <title>Importar TXT - GeneradorAutoPolizas</title>
   <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
     <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
-      <span class="text-2xl">📋</span>
-      <span class="text-xl font-semibold text-gray-900">Importar pólizas desde archivo</span>
+      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
+      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+      </svg>
+      <span class="text-xl font-semibold text-gray-900">Importar desde TXT</span>
     </div>
   </nav>
 
-  <main class="max-w-7xl mx-auto mt-6 px-4">
-    <!-- Step 1: Select source -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
-      <h3 class="font-semibold text-gray-900 mb-4">1. Seleccionar directorio fuente</h3>
-      <div class="flex gap-3 items-end">
-        <div class="flex-1">
-          <label class="block text-sm font-medium text-gray-700 mb-1">Directorio con archivos pólizas*.txt</label>
-          <input type="text" id="dirSource" value="C:\Compac\Empresas\ctIng_Octavio_Enrique_Llano_Alverde" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 font-mono">
+  <main class="max-w-3xl mx-auto mt-8 px-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-8">
+      <!-- Stepper -->
+      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500">
+        <li class="flex-1">
+          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-blue-600 text-white text-xs font-bold">1</span>
+          <span class="text-blue-600 font-medium">Archivo</span>
+        </li>
+        <li class="flex-1">
+          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold">2</span>
+          <span class="text-gray-500">Vista previa</span>
+        </li>
+        <li class="flex-1">
+          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500 text-xs font-bold">3</span>
+          <span class="text-gray-500">Resultados</span>
+        </li>
+      </ol>
+
+      <!-- Step 1: Select file -->
+      <div id="step1">
+        <h3 class="font-semibold text-gray-900 mb-4">Seleccionar archivo de pólizas</h3>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Empresa origen</label>
+          <select id="cmbEmpresaOrigen" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500"></select>
         </div>
-        <button id="btnListar" class="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 h-[42px]">
-          Listar archivos
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Archivo de pólizas</label>
+          <select id="cmbArchivo" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500" disabled>
+            <option value="">Seleccione una empresa primero</option>
+          </select>
+        </div>
+        <button id="btnSiguiente1" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          Siguiente
         </button>
       </div>
 
-      <div id="archivosContainer" class="mt-4 hidden">
-        <label class="block text-sm font-medium text-gray-700 mb-2">Archivos disponibles:</label>
-        <div id="archivosList" class="space-y-2"></div>
-      </div>
-    </section>
-
-    <!-- Step 2: Preview -->
-    <section id="stepPreview" class="bg-white rounded-xl border border-gray-200 p-6 mb-6 hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-semibold text-gray-900">2. Vista previa de pólizas</h3>
-        <div class="flex gap-2">
-          <span id="totalBadge" class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium"></span>
-          <span id="selectedBadge" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium hidden"></span>
+      <!-- Step 2: Preview -->
+      <div id="step2" class="hidden">
+        <h3 class="font-semibold text-gray-900 mb-1">Vista previa</h3>
+        <p id="lblSeleccion" class="text-sm text-gray-500 mb-4"></p>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg">
+          <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+              <tr>
+                <th scope="col" class="px-4 py-3 w-10">
+                  <input type="checkbox" id="checkAll" class="w-4 h-4 text-blue-600 rounded">
+                </th>
+                <th scope="col" class="px-4 py-3">#</th>
+                <th scope="col" class="px-4 py-3">Fecha</th>
+                <th scope="col" class="px-4 py-3">Tipo</th>
+                <th scope="col" class="px-4 py-3">Folio</th>
+                <th scope="col" class="px-4 py-3 text-right">Movs</th>
+                <th scope="col" class="px-4 py-3 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+        <div class="flex gap-3 mt-4">
+          <button id="btnAtras2" class="flex-1 text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200">Atrás</button>
+          <button id="btnImportar" class="flex-1 text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Importar seleccionadas
+          </button>
         </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left text-gray-500">
-          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
-            <tr>
-              <th class="px-3 py-3 w-10">
-                <input type="checkbox" id="selectAll" class="w-4 h-4 text-blue-600 rounded border-gray-300">
-              </th>
-              <th class="px-3 py-3">Fecha</th>
-              <th class="px-3 py-3">Tipo</th>
-              <th class="px-3 py-3">Folio</th>
-              <th class="px-3 py-3">Concepto</th>
-              <th class="px-3 py-3 text-right">Movs</th>
-              <th class="px-3 py-3 text-right">Total</th>
-              <th class="px-3 py-3">UUID</th>
-            </tr>
-          </thead>
-          <tbody id="polizasBody"></tbody>
-        </table>
-      </div>
-
-      <div class="mt-4 flex gap-3">
-        <button id="btnImportar" class="text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed">
-          Importar seleccionadas
+      <!-- Step 3: Results -->
+      <div id="step3" class="hidden">
+        <h3 class="font-semibold text-gray-900 mb-4">Resultados de importación</h3>
+        <div class="mb-4 bg-gray-50 rounded-lg p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-gray-700">Progreso</span>
+            <span id="progressText" class="text-sm text-gray-500">0 / 0</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2.5">
+            <div id="progressBar" class="bg-green-500 h-2.5 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-200 rounded-lg">
+          <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+              <tr>
+                <th scope="col" class="px-4 py-3">#</th>
+                <th scope="col" class="px-4 py-3">Folio</th>
+                <th scope="col" class="px-4 py-3">Fecha</th>
+                <th scope="col" class="px-4 py-3">Concepto</th>
+                <th scope="col" class="px-4 py-3">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <button id="btnFinalizar" class="mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300">
+          Volver al inicio
         </button>
-        <span id="estadoEmpresa" class="text-sm text-gray-500 self-center"></span>
-      </div>
-    </section>
-
-    <!-- Step 3: Progress -->
-    <section id="stepProgress" class="bg-white rounded-xl border border-gray-200 p-6 hidden">
-      <h3 class="font-semibold text-gray-900 mb-4">3. Progreso de importación</h3>
-      <div id="progressContainer">
-        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
-          <div id="progressBar" class="bg-green-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <p id="progressText" class="text-sm text-gray-600 text-center">Iniciando...</p>
       </div>
 
-      <div id="resultadosContainer" class="mt-6 hidden">
-        <h4 class="font-semibold text-gray-900 mb-3">Resultados:</h4>
-        <div id="resultadosList" class="space-y-2 max-h-96 overflow-y-auto"></div>
-      </div>
-
-      <div id="resumenBox" class="mt-6 hidden p-4 rounded-lg"></div>
-    </section>
+      <!-- Alert -->
+      <div id="alertBox" class="hidden mt-4 p-4 rounded-lg border text-sm"></div>
+    </div>
   </main>
 
   <script src="/js/api.js"></script>

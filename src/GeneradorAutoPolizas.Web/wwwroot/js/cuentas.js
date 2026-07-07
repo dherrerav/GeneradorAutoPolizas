@@ -1,101 +1,52 @@
-const MAPEO_IDS = {
-  'INGRESOS': { cargo: 'ingresos-cargo', abonoIngresos: 'ingresos-abono', abonoIVA: 'ingresos-iva' },
-  'EGRESOS': { cargoGastos: 'egresos-cargo', cargoIVA: 'egresos-iva', abono: 'egresos-abono' },
-  'PAGO': { cargoBancos: 'pago-cargo', abonoClientes: 'pago-abono', abonoIVAPorPagar: 'pago-iva-pagar', cargoIVAAcreditable: 'pago-iva-acred' }
-};
-
 const MAPEO_DEFAULT = {
   cuentas: {
-    INGRESOS: { cargo: '1000001', abonoIngresos: '4010001', abonoIVA: '2090001' },
-    EGRESOS: { cargoGastos: '6010001', cargoIVA: '1190001', abono: '2100001' },
-    PAGO: { cargoBancos: '1020001', abonoClientes: '1050001', abonoIVAPorPagar: '2090001', cargoIVAAcreditable: '1190001' },
-    DIARIO: { cargo: '1000001', abono: '2100001' }
-  },
-  descripciones: {
-    '1000001': 'CAJA', '1020001': 'BANCOS', '1050001': 'CLIENTES',
-    '1190001': 'IVA ACREDITABLE', '2090001': 'IVA POR PAGAR',
-    '2100001': 'PROVEEDORES', '4010001': 'INGRESOS POR VENTAS',
-    '6010001': 'GASTOS DE OPERACIÓN'
+    INGRESOS: { cargo: '11010100', abonoIngresos: '41011010', abonoIVA: '21040800' },
+    EGRESOS: { cargoGastos: '53020600', cargoIVA: '12040100', abono: '21029811' },
+    PAGO: { cargoBancos: '11020100', abonoClientes: '12010000', abonoIVAPorPagar: '21040100', cargoIVAAcreditable: '12040100' },
+    DIARIO: { cargo: '11010100', abono: '21029811' }
   }
 };
 
+const SIMPLE_IDS = ['cuentaBancos','cuentaClientes','cuentaIngresos','cuentaGastos','cuentaProveedores','cuentaIvaAcreditable','cuentaIvaPorPagar'];
+
+function simpleToNested(values) {
+  return {
+    cuentas: {
+      INGRESOS: { cargo: values.cuentaBancos, abonoIngresos: values.cuentaIngresos, abonoIVA: values.cuentaIvaPorPagar },
+      EGRESOS: { cargoGastos: values.cuentaGastos, cargoIVA: values.cuentaIvaAcreditable, abono: values.cuentaProveedores },
+      PAGO: { cargoBancos: values.cuentaBancos, abonoClientes: values.cuentaClientes, abonoIVAPorPagar: values.cuentaIvaPorPagar, cargoIVAAcreditable: values.cuentaIvaAcreditable },
+      DIARIO: { cargo: values.cuentaBancos, abono: values.cuentaProveedores }
+    }
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('loading').classList.add('hidden');
-  document.getElementById('content').classList.remove('hidden');
-
   cargarConfig();
-
   document.getElementById('btnGuardar').addEventListener('click', guardarConfig);
   document.getElementById('btnRestaurar').addEventListener('click', restaurarDefault);
 });
 
 async function cargarConfig() {
+  let config = MAPEO_DEFAULT;
   try {
-    let config = MAPEO_DEFAULT;
-    try {
-      const data = await API.get('/api/cuentas/mapeo');
-      if (data && data.cuentas) config = data;
-    } catch { }
+    const data = await API.get('/api/cuentas/mapeo');
+    if (data && data.cuentas) config = data;
+  } catch { }
 
-    // Fill INGRESOS
-    document.getElementById(MAPEO_IDS.INGRESOS.cargo).value = config.cuentas.INGRESOS?.cargo || '';
-    document.getElementById(MAPEO_IDS.INGRESOS.abonoIngresos).value = config.cuentas.INGRESOS?.abonoIngresos || '';
-    document.getElementById(MAPEO_IDS.INGRESOS.abonoIVA).value = config.cuentas.INGRESOS?.abonoIVA || '';
-
-    // Fill EGRESOS
-    document.getElementById(MAPEO_IDS.EGRESOS.cargoGastos).value = config.cuentas.EGRESOS?.cargoGastos || '';
-    document.getElementById(MAPEO_IDS.EGRESOS.cargoIVA).value = config.cuentas.EGRESOS?.cargoIVA || '';
-    document.getElementById(MAPEO_IDS.EGRESOS.abono).value = config.cuentas.EGRESOS?.abono || '';
-
-    // Fill PAGO
-    document.getElementById(MAPEO_IDS.PAGO.cargoBancos).value = config.cuentas.PAGO?.cargoBancos || '';
-    document.getElementById(MAPEO_IDS.PAGO.abonoClientes).value = config.cuentas.PAGO?.abonoClientes || '';
-    document.getElementById(MAPEO_IDS.PAGO.abonoIVAPorPagar).value = config.cuentas.PAGO?.abonoIVAPorPagar || '';
-    document.getElementById(MAPEO_IDS.PAGO.cargoIVAAcreditable).value = config.cuentas.PAGO?.cargoIVAAcreditable || '';
-
-    // Fill descripciones
-    const container = document.getElementById('descripcionesContainer');
-    container.innerHTML = '';
-    for (const [codigo, desc] of Object.entries(config.descripciones || {})) {
-      const div = document.createElement('div');
-      div.innerHTML = `
-        <label class="block text-sm font-medium text-gray-700 mb-1">${codigo}</label>
-        <input type="text" data-codigo="${codigo}" value="${desc}" class="desc-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-      `;
-      container.appendChild(div);
-    }
-  } catch (e) {
-    mostrarResultado('error', 'Error al cargar configuración');
-  }
+  const c = config.cuentas;
+  document.getElementById('cuentaBancos').value = c.INGRESOS?.cargo || '';
+  document.getElementById('cuentaClientes').value = c.PAGO?.abonoClientes || '';
+  document.getElementById('cuentaIngresos').value = c.INGRESOS?.abonoIngresos || '';
+  document.getElementById('cuentaGastos').value = c.EGRESOS?.cargoGastos || '';
+  document.getElementById('cuentaProveedores').value = c.EGRESOS?.abono || '';
+  document.getElementById('cuentaIvaAcreditable').value = c.EGRESOS?.cargoIVA || '';
+  document.getElementById('cuentaIvaPorPagar').value = c.INGRESOS?.abonoIVA || '';
 }
 
 async function guardarConfig() {
-  const config = {
-    cuentas: {
-      INGRESOS: {
-        cargo: document.getElementById(MAPEO_IDS.INGRESOS.cargo).value,
-        abonoIngresos: document.getElementById(MAPEO_IDS.INGRESOS.abonoIngresos).value,
-        abonoIVA: document.getElementById(MAPEO_IDS.INGRESOS.abonoIVA).value
-      },
-      EGRESOS: {
-        cargoGastos: document.getElementById(MAPEO_IDS.EGRESOS.cargoGastos).value,
-        cargoIVA: document.getElementById(MAPEO_IDS.EGRESOS.cargoIVA).value,
-        abono: document.getElementById(MAPEO_IDS.EGRESOS.abono).value
-      },
-      PAGO: {
-        cargoBancos: document.getElementById(MAPEO_IDS.PAGO.cargoBancos).value,
-        abonoClientes: document.getElementById(MAPEO_IDS.PAGO.abonoClientes).value,
-        abonoIVAPorPagar: document.getElementById(MAPEO_IDS.PAGO.abonoIVAPorPagar).value,
-        cargoIVAAcreditable: document.getElementById(MAPEO_IDS.PAGO.cargoIVAAcreditable).value
-      },
-      DIARIO: { cargo: '1000001', abono: '2100001' }
-    },
-    descripciones: {}
-  };
-
-  document.querySelectorAll('.desc-input').forEach(input => {
-    config.descripciones[input.dataset.codigo] = input.value;
-  });
+  const values = {};
+  SIMPLE_IDS.forEach(id => { values[id] = document.getElementById(id).value; });
+  const config = simpleToNested(values);
 
   try {
     const res = await API.put('/api/cuentas/mapeo', config);
@@ -106,33 +57,21 @@ async function guardarConfig() {
 }
 
 function restaurarDefault() {
-  // INGRESOS
-  document.getElementById(MAPEO_IDS.INGRESOS.cargo).value = MAPEO_DEFAULT.cuentas.INGRESOS.cargo;
-  document.getElementById(MAPEO_IDS.INGRESOS.abonoIngresos).value = MAPEO_DEFAULT.cuentas.INGRESOS.abonoIngresos;
-  document.getElementById(MAPEO_IDS.INGRESOS.abonoIVA).value = MAPEO_DEFAULT.cuentas.INGRESOS.abonoIVA;
-
-  // EGRESOS
-  document.getElementById(MAPEO_IDS.EGRESOS.cargoGastos).value = MAPEO_DEFAULT.cuentas.EGRESOS.cargoGastos;
-  document.getElementById(MAPEO_IDS.EGRESOS.cargoIVA).value = MAPEO_DEFAULT.cuentas.EGRESOS.cargoIVA;
-  document.getElementById(MAPEO_IDS.EGRESOS.abono).value = MAPEO_DEFAULT.cuentas.EGRESOS.abono;
-
-  // PAGO
-  document.getElementById(MAPEO_IDS.PAGO.cargoBancos).value = MAPEO_DEFAULT.cuentas.PAGO.cargoBancos;
-  document.getElementById(MAPEO_IDS.PAGO.abonoClientes).value = MAPEO_DEFAULT.cuentas.PAGO.abonoClientes;
-  document.getElementById(MAPEO_IDS.PAGO.abonoIVAPorPagar).value = MAPEO_DEFAULT.cuentas.PAGO.abonoIVAPorPagar;
-  document.getElementById(MAPEO_IDS.PAGO.cargoIVAAcreditable).value = MAPEO_DEFAULT.cuentas.PAGO.cargoIVAAcreditable;
-
-  // Descripciones
-  document.querySelectorAll('.desc-input').forEach(input => {
-    input.value = MAPEO_DEFAULT.descripciones[input.dataset.codigo] || '';
-  });
-
+  const d = MAPEO_DEFAULT.cuentas;
+  document.getElementById('cuentaBancos').value = d.INGRESOS.cargo;
+  document.getElementById('cuentaClientes').value = d.PAGO.abonoClientes;
+  document.getElementById('cuentaIngresos').value = d.INGRESOS.abonoIngresos;
+  document.getElementById('cuentaGastos').value = d.EGRESOS.cargoGastos;
+  document.getElementById('cuentaGastos').value = d.EGRESOS.cargoGastos;
+  document.getElementById('cuentaProveedores').value = d.EGRESOS.abono;
+  document.getElementById('cuentaIvaAcreditable').value = d.EGRESOS.cargoIVA;
+  document.getElementById('cuentaIvaPorPagar').value = d.INGRESOS.abonoIVA;
   mostrarResultado('ok', 'Valores restaurados a default (sin guardar)');
 }
 
 function mostrarResultado(tipo, msg) {
-  const box = document.getElementById('resultBox');
-  box.className = `p-4 rounded-lg text-sm ${tipo === 'ok' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`;
+  const box = document.getElementById('alertBox');
+  box.className = `p-4 rounded-lg border text-sm ${tipo === 'ok' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`;
   box.textContent = msg;
   box.classList.remove('hidden');
   setTimeout(() => box.classList.add('hidden'), 3000);

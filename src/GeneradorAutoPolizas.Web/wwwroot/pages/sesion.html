@@ -8,65 +8,79 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50">
-  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+  <nav class="bg-white border-b border-gray-200 px-4 py-2.5">
     <div class="flex items-center gap-3">
-      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
-      <span class="text-2xl">🏢</span>
+      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">&larr; Volver</a>
+      <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+      </svg>
       <span class="text-xl font-semibold text-gray-900">Conexión SDK Contpaqi</span>
     </div>
   </nav>
 
-  <main class="max-w-lg mx-auto mt-10 px-4">
-    <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-6">
-      <!-- Step 1: Connect -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-medium text-gray-900">1. Iniciar conexión SDK</h3>
-          <span id="step1Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
+  <main class="max-w-xl mx-auto mt-8 px-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-8">
+      <!-- Stepper -->
+      <ol class="flex items-center w-full mb-8 text-sm font-medium text-center text-gray-500">
+        <li class="flex-1">
+          <span id="step1Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">1</span>
+          <span id="step1Label" class="text-gray-500">Conectar SDK</span>
+        </li>
+        <li class="flex-1">
+          <span id="step2Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">2</span>
+          <span id="step2Label" class="text-gray-500">Firmar</span>
+        </li>
+        <li class="flex-1">
+          <span id="step3Badge" class="flex items-center justify-center w-8 h-8 mx-auto mb-2 rounded-full bg-gray-100 text-gray-500">3</span>
+          <span id="step3Label" class="text-gray-500">Empresa</span>
+        </li>
+      </ol>
+
+      <!-- Step 1 -->
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">1. Iniciar conexión SDK</h3>
+          <p class="text-sm text-gray-500 mb-3">Establece la conexión con el servicio de Contpaqi Contabilidad</p>
+          <button id="btnConectar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300">
+            Iniciar Conexión SDK
+          </button>
         </div>
-        <button id="btnConectar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
-          Iniciar Conexión SDK
-        </button>
+
+        <hr class="border-gray-200">
+
+        <!-- Step 2 -->
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">2. Firmar usuario Contpaqi</h3>
+          <p class="text-sm text-gray-500 mb-3">Aparecerá un diálogo de inicio de sesión en el servidor Windows</p>
+          <button id="btnFirmar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Iniciar Sesión Contpaqi
+          </button>
+          <button id="btnVerificarFirma" class="hidden mt-2 w-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-200">
+            Verificar Estado de Sesión
+          </button>
+        </div>
+
+        <hr class="border-gray-200">
+
+        <!-- Step 3 -->
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">3. Seleccionar empresa</h3>
+          <p class="text-sm text-gray-500 mb-3">Elige la empresa contable con la que trabajarás</p>
+          <select id="cmbEmpresas" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50" disabled>
+            <option value="">Cargando empresas...</option>
+          </select>
+          <button id="btnAbrir" class="mt-2 w-full text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-green-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Abrir Empresa
+          </button>
+        </div>
       </div>
 
-      <hr class="border-gray-200">
-
-      <!-- Step 2: Login -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-medium text-gray-900">2. Firmar usuario Contpaqi</h3>
-          <span id="step2Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
-        </div>
-        <button id="btnFirmar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-          Iniciar Sesión Contpaqi
-        </button>
-        <p class="text-xs text-gray-500 mt-1">Se abrirá el diálogo de login de Contpaqi en el servidor</p>
-      </div>
-
-      <hr class="border-gray-200">
-
-      <!-- Step 3: Select Company -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-medium text-gray-900">3. Seleccionar empresa</h3>
-          <span id="step3Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
-        </div>
-        <select id="cmbEmpresas" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 disabled:opacity-50" disabled>
-          <option value="">Cargando empresas...</option>
-        </select>
-        <button id="btnAbrir" class="mt-2 w-full text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-          Abrir Empresa
-        </button>
-      </div>
-
-      <hr class="border-gray-200">
-
-      <!-- Result -->
-      <div id="resultBox" class="hidden p-4 rounded-lg text-sm"></div>
+      <!-- Alert -->
+      <div id="resultBox" class="hidden mt-6 p-4 rounded-lg border text-sm"></div>
 
       <!-- Continue -->
-      <button id="btnContinuar" class="hidden w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5">
-        Continuar al Menú Principal &raquo;
+      <button id="btnContinuar" class="hidden mt-6 w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5 focus:ring-4 focus:ring-gray-300">
+        Continuar al Menú Principal
       </button>
     </div>
   </main>
