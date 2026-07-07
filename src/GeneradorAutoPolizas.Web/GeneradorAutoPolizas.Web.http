@@ -1,0 +1,6 @@
+@GeneradorAutoPolizas.Web_HostAddress = http://localhost:5145
+
+GET {{GeneradorAutoPolizas.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

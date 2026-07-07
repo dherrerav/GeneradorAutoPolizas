@@ -1,0 +1,69 @@
+{
+  "Files": [
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/api.js",
+      "PackagePath": "staticwebassets/js/api.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/cfdi.js",
+      "PackagePath": "staticwebassets/js/cfdi.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/cuentas.js",
+      "PackagePath": "staticwebassets/js/cuentas.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/resumen.js",
+      "PackagePath": "staticwebassets/js/resumen.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/sesion.js",
+      "PackagePath": "staticwebassets/js/sesion.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/js/tipo-poliza.js",
+      "PackagePath": "staticwebassets/js/tipo-poliza.js"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/pages/cuentas.html",
+      "PackagePath": "staticwebassets/pages/cuentas.html"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/pages/resumen.html",
+      "PackagePath": "staticwebassets/pages/resumen.html"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/pages/seleccion-xml.html",
+      "PackagePath": "staticwebassets/pages/seleccion-xml.html"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/pages/sesion.html",
+      "PackagePath": "staticwebassets/pages/sesion.html"
+    },
+    {
+      "Id": "/home/david_herrera/proyectos/contabilidad/src/GeneradorAutoPolizas.Web/wwwroot/pages/tipo-poliza.html",
+      "PackagePath": "staticwebassets/pages/tipo-poliza.html"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.GeneradorAutoPolizas.Web.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.GeneradorAutoPolizas.Web.props",
+      "PackagePath": "build\\GeneradorAutoPolizas.Web.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.GeneradorAutoPolizas.Web.props",
+      "PackagePath": "buildMultiTargeting\\GeneradorAutoPolizas.Web.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.GeneradorAutoPolizas.Web.props",
+      "PackagePath": "buildTransitive\\GeneradorAutoPolizas.Web.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

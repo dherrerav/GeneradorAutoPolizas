@@ -1,0 +1,15 @@
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.exe.config
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.exe
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.pdb
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.csproj.ResolveComReference.cache
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.exe
+C:\Users\Fabian Cebreros\Documents\Visual Studio 2013\Projects\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.pdb
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.exe.config
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.csproj.ResolveComReference.cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.exe
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.pdb
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.exe
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\bin\Debug\Sesion1_Asociacion_Pago.pdb
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Sesion1_Asociacion_Pago\Sesion1_Asociacion_Pago\obj\Debug\Sesion1_Asociacion_Pago.csprojResolveAssemblyReference.cache

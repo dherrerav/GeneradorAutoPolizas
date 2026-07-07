@@ -1,0 +1,111 @@
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe.config
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\bin\Debug\POLIZAS.pdb
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.exe
+c:\users\fabian cebreros\documents\visual studio 2013\Projects\POLIZAS\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\juan briseño\Desktop\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\POLIZAS\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\juan briseño\Documents\1-CELULA_INGENIA\1_INGENIA\SDK\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\SDK_CTi_POLIZAS_(TODAS)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_CONTABLES\CONTABILIDAD\C#\POLIZAS\SDK_CTi_POLIZAS_(TODAS)_Egreso_cheque\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\juan briseño\Desktop\INGENIA\SDK_EJMPLOS_CORRECTOS\CTI\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\SDK_INGENIA\SDK\SDK_PROYECTOS\CONTABILIDAD\C#\NUEVOS FUNCIONANDO\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.pdb
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.pdb
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csprojResolveAssemblyReference.cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.POLIZAS.resources
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.Properties.Resources.resources
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.SESION.resources
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.GenerateResource.Cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Ejemplos\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\bin\Debug\POLIZAS.exe.config
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Ejemplos\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\Interop.SDKCONTPAQNGLib.dll
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Ejemplos\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.csproj.ResolveComReference.cache
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Ejemplos\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.exe
+C:\Users\Fabian Cebreros\Desktop\Cursos WEB SDK\Sesión 1\Ejemplos\SDK_CTi_ASOCIACION_PAGO_A_POLIZA_(Egreso_cheque)\POLIZAS\obj\Debug\POLIZAS.pdb

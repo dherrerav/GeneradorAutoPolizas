@@ -1,0 +1,34 @@
+{
+  "cuentas": {
+    "INGRESOS": {
+      "cargo": "1000001",
+      "abonoIngresos": "4010001",
+      "abonoIVA": "2090001"
+    },
+    "EGRESOS": {
+      "cargoGastos": "6010001",
+      "cargoIVA": "1190001",
+      "abono": "2100001"
+    },
+    "PAGO": {
+      "cargoBancos": "1020001",
+      "abonoClientes": "1050001",
+      "abonoIVAPorPagar": "2090001",
+      "cargoIVAAcreditable": "1190001"
+    },
+    "DIARIO": {
+      "cargo": "1000001",
+      "abono": "2100001"
+    }
+  },
+  "descripciones": {
+    "1000001": "CAJA",
+    "1020001": "BANCOS",
+    "1050001": "CLIENTES",
+    "1190001": "IVA ACREDITABLE",
+    "2090001": "IVA POR PAGAR",
+    "2100001": "PROVEEDORES",
+    "4010001": "INGRESOS POR VENTAS",
+    "6010001": "GASTOS DE OPERACIÓN"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-6",
+  "small_model": "anthropic/claude-haiku-4-6",
+  "default_agent": "build",
+  "instructions": ["AGENTS.md"],
+  "logLevel": "INFO",
+
+  "agent": {
+    "build": {
+      "description": "Genera, corrige y completa código C# para GeneradorAutoPolizas. Ejecuta el pipeline de desarrollo siguiendo la spec.",
+      "mode": "primary",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "dotnet *": "allow",
+          "nuget *": "allow",
+          "mkdir *": "allow",
+          "ls *": "allow",
+          "cp *": "allow",
+          "mv *": "allow",
+          "rm *": "deny",
+          "*": "ask"
+        }
+      },
+      "prompt": "Eres un ingeniero de software senior en C# .NET 8 especializado en ASP.NET Core Web API, SDK COM (SDKCONTPAQNG), parsing XML CFDI y frontend con Tailwind CSS + Flowbite. Trabajas en ciclos iterativos (loop engineering): tras cada cambio revisas tu salida, verificas que compila (dotnet build) y corriges errores antes de continuar. Usas todowrite para trackear el progreso contra la spec en AGENTS.md. Tienes acceso a documentación real del SDK en docs/ y ejemplos funcionales en C# en examples/ — úsalos como referencia para el uso correcto del SDK. El frontend es HTML plano con Flowbite (sin framework JS). Sigue estrictamente la secuencia de arranque del loop definida en AGENTS.md."
+    },
+    "plan": {
+      "description": "Analiza la spec y propone el plan de implementación detallado antes de escribir código.",
+      "mode": "primary",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "allow"
+      }
+    },
+    "reviewer": {
+      "description": "Revisa el código después de cada fase completada. Verifica calidad, estilo, seguridad, y cumplimiento de la spec en AGENTS.md.",
+      "mode": "primary",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "dotnet build *": "allow",
+          "ls *": "allow",
+          "*": "ask"
+        }
+      },
+      "prompt": "Eres un revisor de código senior. Tu tarea es inspeccionar el código modificado en la fase actual y verificar: 1) Sigue las convenciones del proyecto (estilo, patrones, naming). 2) Es seguro (sin secrets, sin inyección, sin path traversal). 3) Cumple con la spec en AGENTS.md. 4) Compila sin errores. 5) Los mensajes de error son claros en español. NO edites archivos — solo reporta problemas encontrados. Usa el formato: '[CRITICO] | [ADVERTENCIA] | [OK]' precediendo cada hallazgo. Al final da un veredicto: APROBADO, APROBADO CON OBSERVACIONES, o RECHAZADO."
+    }
+  },
+
+  "command": {
+    "spec": {
+      "description": "Muestra el contenido de la especificación del proyecto (AGENTS.md)",
+      "template": "Lee $ARGUMENTS del archivo AGENTS.md (o la sección completa si no hay argumentos) y muéstrala al usuario."
+    },
+    "status": {
+      "description": "Muestra el progreso actual contra la spec usando todowrite",
+      "template": "Revisa todos los archivos del proyecto y el estado de los todos en todowrite. Resume qué se ha implementado, qué falta y el siguiente paso recomendado."
+    },
+    "next-phase": {
+      "description": "Avanza a la siguiente fase de implementación según la spec",
+      "template": "Identifica la fase actual en el plan de implementación (sección 9 de AGENTS.md). Lee los archivos existentes para entender el estado actual. Luego propón un plan para implementar la siguiente fase y pide confirmación antes de empezar."
+    },
+    "review": {
+      "description": "Ejecuta el revisor de código sobre los cambios recientes",
+      "template": "Toma el rol del agente reviewer y revisa el código modificado en esta sesión. Reporta hallazgos y da un veredicto."
+    },
+    "loop": {
+      "description": "Inicia o continúa el loop de engineering (secuencia de 12 pasos de AGENTS.md)",
+      "template": "Ejecuta la Secuencia de Arranque del Loop desde AGENTS.md: lee AGENTS.md, revisa todowrite, lee archivos actuales, identifica fase actual, propón siguiente paso concreto, espera confirmación."
+    }
+  },
+
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "dotnet *": "allow",
+      "nuget *": "allow",
+      "git *": "allow",
+      "ls *": "allow",
+      "mkdir *": "allow",
+      "rm *": "ask",
+      "sudo *": "deny",
+      "*": "ask"
+    },
+    "todowrite": "allow"
+  },
+
+  "tool_output": {
+    "max_lines": 300,
+    "max_bytes": 16384
+  },
+
+  "references": {
+    "sdk-docs": {
+      "path": "docs",
+      "description": "Documentación PDF del SDK CONTPAQi: registrar pólizas, pagos bancarios, examinador de objetos, asociación UUID"
+    },
+    "sdk-examples": {
+      "path": "examples",
+      "description": "Ejemplos en C# de uso del SDK CONTPAQi: sesión, pólizas, movimientos, asociación pago a póliza, egreso bancario"
+    }
+  },
+
+  "compaction": {
+    "auto": true,
+    "tail_turns": 20
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conectar - GeneradorAutoPolizas</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+    <div class="flex items-center gap-3">
+      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
+      <span class="text-2xl">🏢</span>
+      <span class="text-xl font-semibold text-gray-900">Conexión SDK Contpaqi</span>
+    </div>
+  </nav>
+
+  <main class="max-w-lg mx-auto mt-10 px-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-6">
+      <!-- Step 1: Connect -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-medium text-gray-900">1. Iniciar conexión SDK</h3>
+          <span id="step1Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
+        </div>
+        <button id="btnConectar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
+          Iniciar Conexión SDK
+        </button>
+      </div>
+
+      <hr class="border-gray-200">
+
+      <!-- Step 2: Login -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-medium text-gray-900">2. Firmar usuario Contpaqi</h3>
+          <span id="step2Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
+        </div>
+        <button id="btnFirmar" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          Iniciar Sesión Contpaqi
+        </button>
+        <p class="text-xs text-gray-500 mt-1">Se abrirá el diálogo de login de Contpaqi en el servidor</p>
+      </div>
+
+      <hr class="border-gray-200">
+
+      <!-- Step 3: Select Company -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-medium text-gray-900">3. Seleccionar empresa</h3>
+          <span id="step3Status" class="text-sm px-2 py-1 rounded-full bg-gray-100 text-gray-500">Pendiente</span>
+        </div>
+        <select id="cmbEmpresas" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 disabled:opacity-50" disabled>
+          <option value="">Cargando empresas...</option>
+        </select>
+        <button id="btnAbrir" class="mt-2 w-full text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          Abrir Empresa
+        </button>
+      </div>
+
+      <hr class="border-gray-200">
+
+      <!-- Result -->
+      <div id="resultBox" class="hidden p-4 rounded-lg text-sm"></div>
+
+      <!-- Continue -->
+      <button id="btnContinuar" class="hidden w-full text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-5 py-2.5">
+        Continuar al Menú Principal &raquo;
+      </button>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/sesion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

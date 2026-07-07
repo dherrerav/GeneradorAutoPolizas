@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tipo de Póliza - GeneradorAutoPolizas</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+    <div class="flex items-center gap-3">
+      <a href="javascript:history.back()" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
+      <span class="text-2xl">📋</span>
+      <span class="text-xl font-semibold text-gray-900">Tipo de Póliza</span>
+    </div>
+  </nav>
+
+  <main class="max-w-xl mx-auto mt-10 px-4" id="app">
+    <div id="loading" class="text-center py-10 text-gray-500">Cargando datos del CFDI...</div>
+
+    <div id="content" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <h3 class="font-medium text-gray-900 mb-4">Archivo seleccionado</h3>
+        <p id="fileName" class="text-sm text-gray-600"></p>
+        <p id="fileUuid" class="text-sm text-gray-600 mt-1"></p>
+        <p id="fileTotal" class="text-sm text-gray-600 mt-1"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <h3 class="font-medium text-gray-900 mb-2">Tipo de póliza detectado</h3>
+        <p id="detectedType" class="text-sm text-gray-500 mb-4"></p>
+        <select id="cmbTipoPoliza" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+          <option value="1">INGRESOS</option>
+          <option value="2">EGRESOS</option>
+          <option value="3">DIARIO</option>
+        </select>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="btnContinuar" class="flex-1 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
+          Ver resumen &raquo;
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/tipo-poliza.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seleccionar XML - GeneradorAutoPolizas</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white border-b border-gray-200 px-4 py-3">
+    <div class="flex items-center gap-3">
+      <a href="/" class="text-blue-600 hover:text-blue-800 font-medium">&larr; Volver</a>
+      <span class="text-2xl">📄</span>
+      <span class="text-xl font-semibold text-gray-900">Seleccionar CFDI</span>
+    </div>
+  </nav>
+
+  <main class="max-w-2xl mx-auto mt-10 px-4">
+    <input type="hidden" id="batchMode" value="">
+
+    <!-- Drop Zone -->
+    <div id="dropZone" class="border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-blue-400 cursor-pointer transition-colors bg-white">
+      <div class="text-5xl mb-4">📂</div>
+      <p class="text-lg font-medium text-gray-700">Arrastra y suelta archivos XML aquí</p>
+      <p class="text-sm text-gray-500 mt-1">o haz clic para seleccionar</p>
+      <input type="file" id="fileInput" accept=".xml" class="hidden" multiple>
+      <button id="btnSeleccionar" class="mt-4 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5">
+        Seleccionar archivos
+      </button>
+    </div>
+
+    <!-- Selected Files List -->
+    <div id="filesList" class="hidden mt-6 bg-white rounded-xl border border-gray-200 divide-y divide-gray-100"></div>
+
+    <!-- Error -->
+    <div id="errorBox" class="hidden mt-4 p-4 rounded-lg bg-red-50 text-red-700 border border-red-200 text-sm"></div>
+
+    <!-- Continue -->
+    <div class="hidden mt-6 text-center" id="continueArea">
+      <button id="btnContinuar" class="text-white bg-gray-800 hover:bg-gray-900 font-medium rounded-lg text-sm px-6 py-3">
+        Continuar &raquo;
+      </button>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cfdi.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
