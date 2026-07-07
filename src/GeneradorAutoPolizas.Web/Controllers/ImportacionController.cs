@@ -24,9 +24,9 @@ public class ImportacionController : ControllerBase
         try
         {
             if (string.IsNullOrWhiteSpace(directorio))
-                directorio = @"C:\Compac\Empresas";
+                directorio = BaseDir;
 
-            if (!Directory.Exists(directorio))
+            if (!Directory.Exists(directorio) || !directorio.StartsWith(BaseDir, StringComparison.OrdinalIgnoreCase))
                 return BadRequest(new { error = $"El directorio no existe: {directorio}" });
 
             var archivos = Directory.GetFiles(directorio, "pólizas*.txt")
@@ -47,15 +47,31 @@ public class ImportacionController : ControllerBase
         }
     }
 
+    private const string BaseDir = @"C:\Compac\Empresas";
+
+    private static string SanitizarRuta(string ruta)
+    {
+        if (ruta.Contains(".."))
+            throw new Exception("Ruta inválida: no se permiten rutas relativas");
+        var full = Path.IsPathRooted(ruta) ? ruta : Path.Combine(BaseDir, ruta);
+        full = Path.GetFullPath(full);
+        if (!full.StartsWith(BaseDir, StringComparison.OrdinalIgnoreCase))
+            throw new Exception("Ruta fuera del directorio permitido");
+        return full;
+    }
+
     [HttpGet("preview")]
     public IActionResult Preview([FromQuery] string ruta)
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(ruta) || !System.IO.File.Exists(ruta))
+            if (string.IsNullOrWhiteSpace(ruta))
+                return BadRequest(new { error = "Archivo no encontrado" });
+            var rutaSegura = SanitizarRuta(ruta);
+            if (!System.IO.File.Exists(rutaSegura))
                 return BadRequest(new { error = "Archivo no encontrado" });
 
-            var polizas = _lector.LeerArchivo(ruta);
+            var polizas = _lector.LeerArchivo(rutaSegura);
 
             var resultado = polizas.Select((p, i) => new
             {
@@ -99,7 +115,10 @@ public class ImportacionController : ControllerBase
 
         try
         {
-            var polizas = _lector.LeerArchivo(request.Ruta);
+            var rutaSegura = SanitizarRuta(request.Ruta);
+            if (!System.IO.File.Exists(rutaSegura))
+                return BadRequest(new { error = "Archivo no encontrado" });
+            var polizas = _lector.LeerArchivo(rutaSegura);
             var seleccionadas = request.Indices?.Any() == true
                 ? polizas.Where((_, i) => request.Indices.Contains(i)).ToList()
                 : polizas;

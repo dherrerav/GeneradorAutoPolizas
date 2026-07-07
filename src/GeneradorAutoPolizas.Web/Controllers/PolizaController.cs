@@ -8,12 +8,14 @@ public class PolizaController : ControllerBase
     private readonly SDK_Poliza _poliza;
     private readonly MapeoCuentas _mapeo;
     private readonly LogPolizas _log;
+    private readonly SDK_Sesion _sesion;
 
-    public PolizaController(SDK_Poliza poliza, MapeoCuentas mapeo, LogPolizas log)
+    public PolizaController(SDK_Poliza poliza, MapeoCuentas mapeo, LogPolizas log, SDK_Sesion sesion)
     {
         _poliza = poliza;
         _mapeo = mapeo;
         _log = log;
+        _sesion = sesion;
     }
 
     [HttpPost("preview")]
@@ -45,7 +47,7 @@ public class PolizaController : ControllerBase
             int idPoliza = _poliza.CrearPoliza(request.Cfdi, request.TipoPoliza, movimientos);
 
             _log.Registrar(
-                empresa: "default",
+                empresa: _sesion.EmpresaAbierta,
                 uuid: request.Cfdi.UUID,
                 tipoPoliza: request.TipoPoliza,
                 folio: idPoliza,
@@ -61,7 +63,7 @@ public class PolizaController : ControllerBase
         catch (Exception ex)
         {
             _log.Registrar(
-                empresa: "default",
+                empresa: _sesion.EmpresaAbierta,
                 uuid: request.Cfdi.UUID,
                 tipoPoliza: request.TipoPoliza,
                 folio: 0,
@@ -86,7 +88,7 @@ public class PolizaController : ControllerBase
                 int idPoliza = _poliza.CrearPoliza(req.Cfdi, req.TipoPoliza, movimientos);
 
                 _log.Registrar(
-                    empresa: "default",
+                    empresa: _sesion.EmpresaAbierta,
                     uuid: req.Cfdi.UUID,
                     tipoPoliza: req.TipoPoliza,
                     folio: idPoliza,
@@ -104,7 +106,7 @@ public class PolizaController : ControllerBase
             catch (Exception ex)
             {
                 _log.Registrar(
-                    empresa: "default",
+                    empresa: _sesion.EmpresaAbierta,
                     uuid: req.Cfdi.UUID,
                     tipoPoliza: req.TipoPoliza,
                     folio: 0,
